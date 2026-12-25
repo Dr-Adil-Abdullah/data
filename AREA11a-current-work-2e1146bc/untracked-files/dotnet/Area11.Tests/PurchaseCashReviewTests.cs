@@ -1,0 +1,96 @@
+using Area11.Core.Models;
+using Area11.Core.Services;
+using Xunit;
+
+namespace Area11.Tests;
+
+public sealed class PurchaseCashReviewTests
+{
+    private static PurchaseInput Delivery(TestDatabase t, long paid, string method) => new()
+    {
+        SupplierId = TestData.AddSupplier(t), PaidPaisa = paid, PaidMethod = method,
+        WalletTag = method == "online" ? OnlineLedgerService.Bank : null,
+        Lines = new() { new PurchaseLineInput { ProductId = TestData.AddProduct(t), Unit = "unit", Quantity = 1, CostPaisa = 1000000, Expiry = "2099-12" } }
+    };
+
+    [Theory]
+    [InlineData("cash", 700000, true)]
+    [InlineData("cash", 500000, false)]
+    [InlineData("cash", 0, false)]
+    [InlineData("card", 700000, false)]
+    [InlineData("online", 700000, false)]
+    public void ReviewChecksCashOnlyAndRejectsCardWithoutPosting(string method, long paid, bool warn)
+    {
+        using var t = new TestDatabase();
+        var delivery = Delivery(t, paid, method);
+        var shifts = TestData.Shifts(t);
+        Assert.True(shifts.Open(TestData.Owner, 500000, "start").Ok);
+        var review = TestData.Purchases(t).CheckCashBeforePosting(TestData.Owner, delivery, shifts);
+        if (method == "card")
+        {
+            Assert.False(review.Ok);
+            Assert.Contains("Card is no longer accepted", review.Error ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+            Assert.Empty(review.Warnings);
+        }
+        else
+        {
+            Assert.True(review.Ok, review.Error);
+            Assert.Equal(warn, review.Warnings.Count != 0);
+        }
+        using var db = t.Database.Open();
+        Assert.Equal(0L, Convert.ToInt64(t.Database.Scalar(db, "SELECT COUNT(*) FROM purchases;")));
+        Assert.Equal(500000L, shifts.Page(TestData.Owner).Value!.Current!.ExpectedPaisa);
+    }
+
+    [Fact]
+    public void ReviewKeepsOverpaymentAndNamesTheAdvanceAndCashShortage()
+    {
+        using var t = new TestDatabase();
+        var delivery = Delivery(t, 900000, "cash");
+        delivery.Lines[0].CostPaisa = 400000;
+        delivery.Lines.Add(new PurchaseLineInput { ProductId = delivery.Lines[0].ProductId, Unit = "unit",
+            Quantity = 1, CostPaisa = 800000, IsSample = true, Expiry = "2099-12" });
+        var shifts = TestData.Shifts(t);
+        Assert.True(shifts.Open(TestData.Owner, 500000, "start").Ok);
+        var check = TestData.Purchases(t).CheckCashBeforePosting(TestData.Owner, delivery, shifts);
+        Assert.True(check.Ok, check.Error);
+        Assert.Contains(check.Warnings, warning => warning.Contains("advance", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(check.Warnings, warning => warning.Contains("drawer has", StringComparison.OrdinalIgnoreCase));
+        Assert.DoesNotContain(check.Warnings, warning => warning.Contains("clamped", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Theory]
+    [InlineData(400000)]
+    [InlineData(0)]
+    [InlineData(1000000)]
+    public void OnlyImmediatePaymentIsListedAndStockPurchaseIsNotAnOperatingExpense(long paid)
+    {
+        using var t = new TestDatabase();
+        var delivery = Delivery(t, paid, "cash");
+        var shifts = TestData.Shifts(t);
+        Assert.True(shifts.Open(TestData.Owner, 1200000, "start").Ok);
+        var posted = TestData.Purchases(t).Create(delivery, TestData.Owner);
+        Assert.True(posted.Ok, posted.Error);
+        var expenses = TestData.CashOut(t);
+        var ledger = new SupplierLedgerService(t.Database, t.Audit, new NumberingService(t.Settings), t.Settings, TestData.Permissions(t), t.Log);
+        var due = 1000000L - paid;
+        using var db = t.Database.Open();
+        long Payable() => Convert.ToInt64(t.Database.Scalar(db, "SELECT balance_paisa FROM suppliers WHERE id=@id;", new { id = delivery.SupplierId }));
+        Assert.Equal(due, Payable());
+        Assert.Equal(1200000L - paid, shifts.Page(TestData.Owner).Value!.Current!.ExpectedPaisa);
+        if (due > 0) Assert.True(ledger.Pay(TestData.Owner, delivery.SupplierId, due, "cash", "balance").Ok);
+        Assert.Equal(0L, Payable());
+        Assert.Equal(200000L, shifts.Page(TestData.Owner).Value!.Current!.ExpectedPaisa);
+        var rows = expenses.List(TestData.Owner);
+        if (paid == 0) Assert.Empty(rows);
+        else
+        {
+            var row = Assert.Single(rows);
+            Assert.Equal("purchase_paid", row.Kind);
+            Assert.Equal(posted.Value!.PurchaseId, row.Id);
+            Assert.Equal(paid, row.AmountPaisa);
+        }
+        Assert.Equal(0L, expenses.Today(TestData.Owner).ExpensePaisa);
+        Assert.Equal(0L, TestData.Reports(t).PeriodTotals(ReportRange.Today, TestData.Owner).Value!.NetPaisa);
+    }
+}
