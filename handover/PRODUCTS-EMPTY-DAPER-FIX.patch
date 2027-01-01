@@ -1,0 +1,79 @@
+From 2525730114b20546edf8e66d500c0c9fc3af3a00 Mon Sep 17 00:00:00 2001
+From: Dr-Adil-Abdullah <100833681+Dr-Adil-Abdullah@users.noreply.github.com>
+Date: Tue, 29 Dec 2026 21:12:15 +0000
+Subject: [PATCH] Fix Products catalog zero aggregate mapping
+
+---
+ .../ProductService.CatalogDirectory.cs        |  4 ++--
+ .../ProductCatalogDirectoryTests.cs           | 24 +++++++++++++++++++
+ tools/RUN-TESTS.cmd                           |  2 +-
+ 3 files changed, 27 insertions(+), 3 deletions(-)
+
+diff --git a/dotnet/Area11.Core/Services/ProductService.CatalogDirectory.cs b/dotnet/Area11.Core/Services/ProductService.CatalogDirectory.cs
+index 2a087a2..573ecb2 100644
+--- a/dotnet/Area11.Core/Services/ProductService.CatalogDirectory.cs
++++ b/dotnet/Area11.Core/Services/ProductService.CatalogDirectory.cs
+@@ -112,10 +112,10 @@ SELECT p.id AS Id,
+        EXISTS(SELECT 1 FROM batches b
+               WHERE b.product_id=p.id AND b.active=1 AND b.qty_base > 0
+                 AND julianday(" + CatalogDirectoryEffectiveExpirySql + @") < julianday(@today)) AS HasExpired,
+-       (SELECT COALESCE(SUM(si.qty_base),0) FROM sale_items si JOIN sales s ON s.id=si.sale_id
++       (SELECT CAST(COALESCE(SUM(si.qty_base),0) AS REAL) FROM sale_items si JOIN sales s ON s.id=si.sale_id
+         WHERE si.product_id=p.id AND si.qty_base > 0
+           AND s.status IN ('paid','partial','credit')) AS GrossSoldBase,
+-       (SELECT COALESCE(SUM(r.qty_base),0) FROM sale_returns r JOIN sales rs ON rs.id=r.sale_id
++       (SELECT CAST(COALESCE(SUM(r.qty_base),0) AS REAL) FROM sale_returns r JOIN sales rs ON rs.id=r.sale_id
+         WHERE r.product_id=p.id AND r.qty_base > 0
+           AND rs.status IN ('paid','partial','credit')) AS ReturnedBase
+ FROM products p
+diff --git a/dotnet/Area11.Tests/ProductCatalogDirectoryTests.cs b/dotnet/Area11.Tests/ProductCatalogDirectoryTests.cs
+index faf6e3c..b7d2587 100644
+--- a/dotnet/Area11.Tests/ProductCatalogDirectoryTests.cs
++++ b/dotnet/Area11.Tests/ProductCatalogDirectoryTests.cs
+@@ -115,6 +115,30 @@ public sealed class ProductCatalogDirectoryTests
+         Assert.DoesNotContain("2026-03-01", row.LastPurchaseDate);
+     }
+ 
++    [Fact]
++    public void DirectoryLoadsWhenAggregateSumsAreEmpty()
++    {
++        using var test = new TestDatabase();
++        var products = Products(test);
++        var noSale = TestData.AddProduct(test, batchQty: 5, name: "No sale synthetic");
++        var sold = TestData.AddProduct(test, batchQty: 20, name: "Sold without return synthetic");
++        var batchId = BatchId(test, sold);
++        using (var connection = test.Database.Open())
++        {
++            test.Database.Execute(connection, "INSERT INTO sales(id,code,date,status) VALUES(900001,'TEST-S-ZERO','2026-01-10','paid');");
++            test.Database.Execute(connection, @"INSERT INTO sale_items(id,sale_id,product_id,batch_id,qty_base)
++                VALUES(900001,900001,@productId,@batchId,4);", new { productId = sold, batchId });
++        }
++
++        // Empty SUM/COALESCE values are Int64 in SQLite. Both the gross-sale and return
++        // projections must be REAL before Dapper maps them to double properties.
++        var rows = LoadDirectory(products, ProductCatalogFilter.AllProducts);
++        Assert.Equal(2, rows.Count);
++        Assert.Equal(0d, rows.Single(product => product.Id == noSale).TotalSoldBase, 3);
++        Assert.Equal(4d, rows.Single(product => product.Id == sold).TotalSoldBase, 3);
++        Assert.Equal("Never Sold", rows.Single(product => product.Id == noSale).LastSoldLabel);
++    }
++
+     [Fact]
+     public void StockViewPreferenceIsOwnerOnly()
+     {
+diff --git a/tools/RUN-TESTS.cmd b/tools/RUN-TESTS.cmd
+index ea292d0..37808b0 100644
+--- a/tools/RUN-TESTS.cmd
++++ b/tools/RUN-TESTS.cmd
+@@ -11,7 +11,7 @@ cd /d "%~dp0.."
+ 
+ rem How many cases this build should run. tools\check_repo.py fails if this number
+ rem and the suite disagree, so it cannot quietly go stale.
+-set "EXPECTED=5039"
++set "EXPECTED=5040"
+ 
+ rem  Which build is about to run? The line below is the ONLY place this script names a version,
+ rem  and tools\check_repo.py fails if it disagrees with BuildInfo.cs - so it cannot go stale, and
+-- 
+2.39.5
+

@@ -1,0 +1,146 @@
+path	hunk	proposed_class	scope_a_tags	review_note
+dotnet/Area11.Desktop/ProductEditorDoor.cs	1	scope_a	A1;A2;A3;A4;A5;A6;A7	A7
+dotnet/Area11.Desktop/Resources/Theme.xaml	1	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	2	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	3	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	4	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	5	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	6	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	7	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	8	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	9	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	10	mixed	A1	A1; global grid styling also needs isolation
+dotnet/Area11.Desktop/Resources/Theme.xaml	11	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Resources/Theme.xaml	12	mixed	A1	A1 StockLow; theme swatch is old
+dotnet/Area11.Desktop/Views/ProductsView.xaml.cs	1	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	 alert navigation
+dotnet/Area11.Desktop/Views/ProductsView.xaml.cs	2	mixed	A1;A2;A3;A4;A5;A6;A7	A2/A7 menu plus older detail/edit actions
+dotnet/Area11.Core/Models/Product.cs	1	mixed	A1;A2;A3;A4;A5;A6;A7	A5/A6/A7 catalog projection plus old IsPrescription
+dotnet/Area11.Core/Models/Product.cs	2	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	 IsPrescription
+dotnet/Area11.Desktop/Views/ProductsView.xaml	1	mixed	A1;A2;A3;A4;A5;A6;A7	A4 Cards plus older detail actions
+dotnet/Area11.Desktop/Views/ProductsView.xaml	2	mixed	A1;A2;A3;A4;A5;A6;A7	A2/A3/A4/A5/A6 plus old alert bar
+dotnet/Area11.Desktop/Views/ProductsView.xaml	3	mixed	A1;A2;A3;A4;A5;A6;A7	A2/A5/A6 columns plus older category/actions
+dotnet/Area11.Desktop/Views/ProductsView.xaml	4	mixed	A1;A2;A3;A4;A5;A6;A7	A5/A6/A7 columns and selection
+tools/RUN-TESTS.cmd	1	old_or_unrelated		 rebranding/logging and test-count delta need a separate reviewed update
+tools/RUN-TESTS.cmd	2	old_or_unrelated		 rebranding/logging and test-count delta need a separate reviewed update
+dotnet/Area11.Core/Services/SettingsService.cs	1	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	2	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	3	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	4	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	5	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	6	mixed		A4 stock.view plus unrelated settings
+dotnet/Area11.Core/Services/SettingsService.cs	7	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	8	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	9	mixed		A4 stock.view default plus unrelated defaults
+dotnet/Area11.Core/Services/SettingsService.cs	10	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	11	old_or_unrelated		Review before inclusion
+dotnet/Area11.Core/Services/SettingsService.cs	12	old_or_unrelated		Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	1	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	2	mixed	A1	A1 shared selection style plus old search templates
+dotnet/Area11.Desktop/Views/PosView.xaml	3	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	4	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	5	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	6	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	7	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	8	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	9	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	10	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	11	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	12	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	13	scope_a	A1	A1 selected row/tick
+dotnet/Area11.Desktop/Views/PosView.xaml	14	scope_a	A1	A1 low-stock cue
+dotnet/Area11.Desktop/Views/PosView.xaml	15	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	16	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	17	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	18	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PosView.xaml	19	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/AuditView.xaml	1	old_or_unrelated	A1	 black-box Audit is separate from Physical Audit
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	1	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	2	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	3	scope_a	A1	A1 selected product
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	4	scope_a	A1	A1 selected product cue
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	5	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	6	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	7	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	8	mixed	A1	A1 line selection plus purchase layout
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	9	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	10	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/PurchasesView.xaml	11	old_or_unrelated	A1	Review before inclusion
+dotnet/Area11.Desktop/Views/ProductEditorWindow.xaml.cs	1	scope_a	A1;A2;A3;A4;A5;A6;A7	A7
+dotnet/Area11.Core/Services/ProductService.cs	1	dependency	A1;A2;A3;A4;A5;A6;A7	 partial class for reviewed Scope A partial files
+dotnet/Area11.Core/Services/ProductService.cs	2	mixed	A1;A2;A3;A4;A5;A6;A7	A5 created_at plus old IsPrescription
+dotnet/Area11.Core/Services/ProductService.cs	3	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	4	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	5	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	6	mixed	A1;A2;A3;A4;A5;A6;A7	A6 includeClosed plus search changes
+dotnet/Area11.Core/Services/ProductService.cs	7	mixed	A1;A2;A3;A4;A5;A6;A7	A6 closed-directory permission plus search changes
+dotnet/Area11.Core/Services/ProductService.cs	8	mixed	A1;A2;A3;A4;A5;A6;A7	A6 includeClosed plus search changes
+dotnet/Area11.Core/Services/ProductService.cs	9	mixed	A1;A2;A3;A4;A5;A6;A7	A6/A7 location predicate plus search changes
+dotnet/Area11.Core/Services/ProductService.cs	10	mixed	A1;A2;A3;A4;A5;A6;A7	A6 query parameters
+dotnet/Area11.Core/Services/ProductService.cs	11	mixed	A1;A2;A3;A4;A5;A6;A7	A6 query construction
+dotnet/Area11.Core/Services/ProductService.cs	12	mixed	A1;A2;A3;A4;A5;A6;A7	A6/A7 search predicate plus location search
+dotnet/Area11.Core/Services/ProductService.cs	13	mixed	A1;A2;A3;A4;A5;A6;A7	A6 query parameters
+dotnet/Area11.Core/Services/ProductService.cs	14	mixed	A1;A2;A3;A4;A5;A6;A7	A6 closed-directory search
+dotnet/Area11.Core/Services/ProductService.cs	15	mixed	A1;A2;A3;A4;A5;A6;A7	A6 closed-directory search
+dotnet/Area11.Core/Services/ProductService.cs	16	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	17	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	18	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	19	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	20	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	21	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	22	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	23	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	24	scope_a	A1;A2;A3;A4;A5;A6;A7	A2 ordinary edit cannot change lifecycle
+dotnet/Area11.Core/Services/ProductService.cs	25	mixed	A1;A2;A3;A4;A5;A6;A7	A2 lifecycle guard removal plus old IsPrescription
+dotnet/Area11.Core/Services/ProductService.cs	26	scope_a	A1;A2;A3;A4;A5;A6;A7	A2 owner-only close route
+dotnet/Area11.Core/Services/ProductService.cs	27	scope_a	A1;A2;A3;A4;A5;A6;A7	A2 closed-product owner edit/reopen route
+dotnet/Area11.Core/Services/ProductService.cs	28	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	29	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	30	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	31	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	32	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	33	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	34	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	35	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Core/Services/ProductService.cs	36	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	1	mixed	A1;A2;A3;A4;A5;A6;A7	A2/A4/A5/A6/A7 state plus editing product
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	2	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	3	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	4	scope_a	A1;A2;A3;A4;A5;A6;A7	A2/A5/A7 commands
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	5	mixed	A1;A2;A3;A4;A5;A6;A7	A4 Cards/List plus old alert/detail commands
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	6	scope_a	A1;A2;A3;A4;A5;A6;A7	A2/A7 editor/location properties
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	7	mixed	A1;A2;A3;A4;A5;A6;A7	A4 view commands plus old detail command
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	8	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	9	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	10	mixed	A1;A2;A3;A4;A5;A6;A7	A2/A4/A5/A6 selection/filter/sort plus old features
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	11	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	12	scope_a	A1;A2;A3;A4;A5;A6;A7	A6 filter caption
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	13	scope_a	A1;A2;A3;A4;A5;A6;A7	A6 filter state
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	14	scope_a	A1;A2;A3;A4;A5;A6;A7	A5/A6 catalog query
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	15	scope_a	A1;A2;A3;A4;A5;A6;A7	A5/A6 selection restoration
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	16	mixed	A1;A2;A3;A4;A5;A6;A7	A7 openLocations plus old operation identity
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	17	scope_a	A1;A2;A3;A4;A5;A6;A7	A2 closed-product editing route
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	18	scope_a	A1;A2;A3;A4;A5;A6;A7	A7 editor Locations route
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	19	mixed	A1;A2;A3;A4;A5;A6;A7	A2/A7 editor state plus old operation identity
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	20	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	21	scope_a	A1;A2;A3;A4;A5;A6;A7	A7 location editor
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	22	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	23	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	24	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	25	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	26	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	27	mixed	A1;A2;A3;A4;A5;A6;A7	A6 Clear filter plus old alert navigation
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	28	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	Review before inclusion
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	29	scope_a	A1;A2;A3;A4;A5;A6;A7	A2 close/reopen workflow
+dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs	30	scope_a	A1;A2;A3;A4;A5;A6;A7	A2 close/reopen refresh workflow
+dotnet/Area11.Desktop/Views/ProductEditorWindow.xaml	1	mixed	A1;A2;A3;A4;A5;A6;A7	A7 Locations tab plus old layout/arrow navigation
+dotnet/Area11.Desktop/Views/ProductEditorWindow.xaml	2	old_or_unrelated	A1;A2;A3;A4;A5;A6;A7	 TrackExpiry/IsPrescription
+dotnet/Area11.Desktop/Views/ProductEditorWindow.xaml	3	scope_a	A1;A2;A3;A4;A5;A6;A7	A3 responsive fixed footer
+dotnet/Area11.Desktop/Views/ProductEditorWindow.xaml	4	mixed	A1;A2;A3;A4;A5;A6;A7	A2 Close Product plus A3 status/footer layout
+dotnet/Area11.Desktop/Views/PosView.xaml.cs	1	old_or_unrelated		 POS layout/quantity/keyboard work
+dotnet/Area11.Desktop/Views/PosView.xaml.cs	2	old_or_unrelated		 POS layout/quantity/keyboard work
+dotnet/Area11.Desktop/Views/PosView.xaml.cs	3	old_or_unrelated		 POS layout/quantity/keyboard work
+dotnet/Area11.Desktop/Views/PosView.xaml.cs	4	old_or_unrelated		 POS layout/quantity/keyboard work
+dotnet/Area11.Desktop/Views/PosView.xaml.cs	5	old_or_unrelated		 POS layout/quantity/keyboard work
+dotnet/Area11.Desktop/Views/PosView.xaml.cs	6	old_or_unrelated		 POS layout/quantity/keyboard work
+dotnet/Area11.Desktop/Views/PosView.xaml.cs	7	old_or_unrelated		 POS layout/quantity/keyboard work
+dotnet/Area11.Desktop/Views/PosView.xaml.cs	8	old_or_unrelated		 POS layout/quantity/keyboard work

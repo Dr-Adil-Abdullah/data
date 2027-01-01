@@ -1,0 +1,11 @@
+{
+  "stage": "/tmp/area11-zip-staging-9_92ehsa",
+  "source_entries": 599,
+  "included_payload_files": 589,
+  "excluded_present_files": 3,
+  "deleted_files": 7,
+  "redactions": 78,
+  "generated_metadata_files": 6,
+  "verification_issues": [],
+  "failures": []
+}

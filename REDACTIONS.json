@@ -1,0 +1,397 @@
+{
+  "note": "Values are intentionally not recorded. Original files were not modified.",
+  "factory_word_detected": true,
+  "redaction_count": 78,
+  "redactions": [
+    {
+      "path": "AGENTS.md",
+      "line": 417,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "AGENTS.md",
+      "line": 465,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "README.md",
+      "line": 226,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "README.md",
+      "line": 405,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "START-AREA11.bat",
+      "line": 353,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/AREA11-MASTER-SPEC.md",
+      "line": 422,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/AREA11-MASTER-SPEC.md",
+      "line": 422,
+      "category": "pin-text"
+    },
+    {
+      "path": "docs/AREA11-MASTER-SPEC.md",
+      "line": 422,
+      "category": "pin-text"
+    },
+    {
+      "path": "docs/AREA11-MASTER-SPEC.md",
+      "line": 714,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/AREA11-MASTER-SPEC.md",
+      "line": 714,
+      "category": "pin-text"
+    },
+    {
+      "path": "docs/AREA11-MASTER-SPEC.md",
+      "line": 1748,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/AREA11-MASTER-SPEC.md",
+      "line": 1748,
+      "category": "pin-text"
+    },
+    {
+      "path": "docs/CHECKLIST-URDU.html",
+      "line": 74,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/CHECKLIST-URDU.md",
+      "line": 54,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/INSTALL-URDU.md",
+      "line": 29,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/OWNER-DECISIONS.md",
+      "line": 334,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/OWNER-DECISIONS.md",
+      "line": 659,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/OWNER-DECISIONS.md",
+      "line": 659,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/OWNER-DECISIONS.md",
+      "line": 675,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/POS-PHASE4-EVIDENCE.md",
+      "line": 254,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "line": 10,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "line": 344,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "line": 420,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "line": 420,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "line": 420,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "line": 436,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "line": 436,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/USER-GUIDE-URDU.html",
+      "line": 33,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/USER-GUIDE-URDU.html",
+      "line": 342,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/USER-GUIDE-URDU.html",
+      "line": 344,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/USER-GUIDE-URDU.html",
+      "line": 771,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/USER-GUIDE-URDU.md",
+      "line": 50,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/USER-GUIDE-URDU.md",
+      "line": 234,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/USER-GUIDE-URDU.md",
+      "line": 236,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/USER-GUIDE-URDU.md",
+      "line": 717,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/VERSIONS.md",
+      "line": 268,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/VERSIONS.md",
+      "line": 272,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/VERSIONS.md",
+      "line": 272,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/VERSIONS.md",
+      "line": 390,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "dotnet/Area11.Core/Services/AuthService.cs",
+      "line": 18,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "dotnet/Area11.Core/Services/AuthService.cs",
+      "line": 22,
+      "category": "credential-assignment"
+    },
+    {
+      "path": "dotnet/Area11.Core/Services/AuthService.cs",
+      "line": 608,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Core/Services/SettingsService.cs",
+      "line": 1467,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Desktop/ViewModels/SettingsViewModel.cs",
+      "line": 2309,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "dotnet/Area11.Desktop/Views/LoginWindow.xaml",
+      "line": 75,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "dotnet/Area11.Desktop/Views/SettingsView.xaml",
+      "line": 853,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "dotnet/Area11.Tests/DirectWindowsPrintTests.cs",
+      "line": 163,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/DraftEditConcurrencyTests.cs",
+      "line": 44,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/ExternalDocumentTests.cs",
+      "line": 265,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/MigrationTests.cs",
+      "line": 399,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/MigrationTests.cs",
+      "line": 404,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/MigrationTests.cs",
+      "line": 405,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/MigrationTests.cs",
+      "line": 414,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/ProductHistoryLiveStateTests.cs",
+      "line": 169,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/SettingsTests.cs",
+      "line": 268,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/ShiftCurrentAccessTests.cs",
+      "line": 17,
+      "category": "credential-assignment"
+    },
+    {
+      "path": "dotnet/Area11.Tests/ShiftDiscrepancyTests.cs",
+      "line": 21,
+      "category": "credential-assignment"
+    },
+    {
+      "path": "dotnet/Area11.Tests/ShiftHandoverTests.cs",
+      "line": 22,
+      "category": "credential-assignment"
+    },
+    {
+      "path": "dotnet/Area11.Tests/ShiftSummaryTests.cs",
+      "line": 25,
+      "category": "credential-assignment"
+    },
+    {
+      "path": "dotnet/Area11.Tests/TestData.cs",
+      "line": 70,
+      "category": "credential-assignment"
+    },
+    {
+      "path": "tools/install/install.ps1",
+      "line": 420,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "tools/make_checklist.py",
+      "line": 55,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/AREA11-COMPLETE-TESTING-GUIDE.html",
+      "line": 299,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/AREA11-COMPLETE-TESTING-GUIDE.html",
+      "line": 671,
+      "category": "pin-text"
+    },
+    {
+      "path": "docs/AREA11-COMPLETE-TESTING-GUIDE.html",
+      "line": 671,
+      "category": "pin-example-list"
+    },
+    {
+      "path": "docs/AREA11-COMPLETE-TESTING-GUIDE.html",
+      "line": 671,
+      "category": "pin-example-list"
+    },
+    {
+      "path": "docs/AREA11-COMPLETE-TESTING-GUIDE.html",
+      "line": 687,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/AREA11-COMPLETE-TESTING-GUIDE.html",
+      "line": 914,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/COMPLETE-STEP-BY-STEP-GUIDELINE.html",
+      "line": 358,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/COMPLETE-STEP-BY-STEP-GUIDELINE.html",
+      "line": 709,
+      "category": "pin-text"
+    },
+    {
+      "path": "docs/COMPLETE-STEP-BY-STEP-GUIDELINE.html",
+      "line": 709,
+      "category": "pin-example-list"
+    },
+    {
+      "path": "docs/COMPLETE-STEP-BY-STEP-GUIDELINE.html",
+      "line": 709,
+      "category": "pin-example-list"
+    },
+    {
+      "path": "docs/COMPLETE-STEP-BY-STEP-GUIDELINE.html",
+      "line": 725,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "docs/COMPLETE-STEP-BY-STEP-GUIDELINE.html",
+      "line": 952,
+      "category": "factory-credential-text"
+    },
+    {
+      "path": "dotnet/Area11.Tests/OperationIdentityCashRoutesTests.cs",
+      "line": 21,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/OperationIdentityTests.cs",
+      "line": 21,
+      "category": "credential-literal"
+    },
+    {
+      "path": "dotnet/Area11.Tests/ShiftLeaveTests.cs",
+      "line": 25,
+      "category": "credential-assignment"
+    },
+    {
+      "path": "dotnet/Area11.Tests/ShiftOnlineReconcileTests.cs",
+      "line": 258,
+      "category": "pin-literal"
+    }
+  ]
+}

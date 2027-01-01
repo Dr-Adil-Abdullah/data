@@ -1,0 +1,735 @@
+# Stage file inventory — pre-A backup and A follow-up
+
+**Status:** candidate inventory only; **not commit/push approval and not proof of stage ownership**.
+The pre-A backup contains 526 status entries (269 tracked modified + 257 untracked). This report uses that immutable pre-A list.
+A follow-up after the backup changed only `PurchasesViewModel.cs`, `PurchasesView.xaml`, and `tools/check_repo.py` for the approved review-only OK/expiry work. No migration was edited or run.
+The workspace download bundle and this report are non-stage artifacts and are not included in the 526 source entries.
+
+**Legend:** `⇄ shared` means the same path occurs in more than one stage/related list. `related` means an integration/read dependency or inventory artifact, not authorization to implement it.
+All other dirty files remain preserved and are marked `UNASSIGNED — owner/stage review required` in the matrix below.
+
+## Purchase C
+
+### direct
+
+- `dotnet/Area11.Core/Models/PurchaseModels.cs` — **⇄ shared: Payment C2**
+- `dotnet/Area11.Core/Services/PurchaseService.cs` — **⇄ shared: Payment C2, Payment C4/Money Flow**
+- `dotnet/Area11.Desktop/ViewModels/PurchasesViewModel.cs` — **⇄ shared: Payment C2**
+- `dotnet/Area11.Desktop/Views/PurchasesView.xaml` — **⇄ shared: Payment C2**
+- `dotnet/Area11.Desktop/ViewModels/PurchaseCashConfirmation.cs` — **⇄ shared: Payment C2**
+- `dotnet/Area11.Tests/PurchaseTests.cs`
+- `dotnet/Area11.Tests/PurchasePreparationTests.cs`
+- `dotnet/Area11.Tests/PurchaseReadVisibilityTests.cs`
+- `dotnet/Area11.Tests/PurchaseCashReviewTests.cs`
+- `dotnet/Area11.Tests/PurchaseAndCountIdentityTests.cs`
+- `dotnet/Area11.Tests/PurchaseBillDetailsTests.cs`
+- `dotnet/Area11.Tests/PurchaseCreditLimitTests.cs`
+- `dotnet/Area11.Tests/PurchaseWalletTests.cs`
+- `dotnet/Area11.Tests/SplitPaymentTests.cs` — **⇄ shared: Payment C1, Payment C2**
+- `dotnet/Area11.Tests/StockPostingIntegrityTests.cs` — **⇄ shared: Payment C3, Payment C4/Money Flow**
+- `docs/PURCHASE-C-COMPLETION-ROADMAP-URDU.md`
+- `dotnet/Area11.Core/Data/Migrations/068_purchase_rate_status.sql` — **migration: individual review required; not run**
+- `dotnet/Area11.Core/Data/Migrations/069_purchase_bill_details.sql` — **migration: individual review required; not run**
+
+## Payment C1
+
+### direct
+
+- `dotnet/Area11.Core/Models/PaymentPlanModels.cs` — **⇄ shared: Payment C2, Payment C4/Money Flow**
+- `dotnet/Area11.Core/Services/PaymentPlanValidator.cs` — **⇄ shared: Payment C2**
+- `dotnet/Area11.Core/Services/PaymentPlanValidationReport.cs`
+- `dotnet/Area11.Tests/PaymentPlanValidatorTests.cs`
+- `docs/C1-PAYMENT-PLAN-VALIDATION-URDU.md`
+- `tools/RUN-TESTS.cmd` — **⇄ shared: Payment C3**
+
+### related
+
+- `dotnet/Area11.Tests/SplitPaymentTests.cs` — **⇄ shared: Payment C2, Purchase C**
+
+## Payment C2
+
+### direct
+
+- `dotnet/Area11.Core/Models/SaleModels.cs`
+- `dotnet/Area11.Core/Services/SaleService.cs` — **⇄ shared: Payment C4/Money Flow**
+- `dotnet/Area11.Desktop/ViewModels/PosViewModel.cs`
+- `dotnet/Area11.Desktop/Views/PosView.xaml`
+- `dotnet/Area11.Desktop/Views/PosView.xaml.cs`
+- `dotnet/Area11.Core/Models/PurchaseModels.cs` — **⇄ shared: Purchase C**
+- `dotnet/Area11.Core/Services/PurchaseService.cs` — **⇄ shared: Payment C4/Money Flow, Purchase C**
+- `dotnet/Area11.Desktop/ViewModels/PurchasesViewModel.cs` — **⇄ shared: Purchase C**
+- `dotnet/Area11.Desktop/Views/PurchasesView.xaml` — **⇄ shared: Purchase C**
+- `dotnet/Area11.Desktop/ViewModels/PurchaseCashConfirmation.cs` — **⇄ shared: Purchase C**
+- `dotnet/Area11.Tests/PaymentIntegrationTests.cs`
+- `dotnet/Area11.Tests/SplitPaymentTests.cs` — **⇄ shared: Payment C1, Purchase C**
+- `dotnet/Area11.Core/Models/PaymentPlanModels.cs` — **⇄ shared: Payment C1, Payment C4/Money Flow**
+- `dotnet/Area11.Core/Services/PaymentPlanValidator.cs` — **⇄ shared: Payment C1**
+- `dotnet/Area11.Core/Services/OnlineLedgerService.cs` — **⇄ shared: Payment C4/Money Flow**
+- `dotnet/Area11.Core/Services/OnlineReference.cs`
+
+## Payment C3
+
+### direct
+
+- `dotnet/Area11.Core/Models/ReturnPaymentPlanModels.cs`
+- `dotnet/Area11.Core/Services/ReturnPaymentPlanValidator.cs`
+- `dotnet/Area11.Core/Models/AccountPaymentPlanModels.cs`
+- `dotnet/Area11.Core/Services/AccountPaymentPlanValidator.cs`
+- `dotnet/Area11.Tests/ReturnPaymentPlanValidatorTests.cs`
+- `dotnet/Area11.Tests/AccountPaymentPlanValidatorTests.cs`
+- `dotnet/Area11.Desktop/ViewModels/AccountPaymentChoice.cs`
+- `dotnet/Area11.Desktop/Views/AccountPaymentView.xaml`
+- `dotnet/Area11.Desktop/Views/AccountPaymentView.xaml.cs`
+- `docs/C3-PAYMENT-PLAN-FOUNDATION-URDU.md`
+- `tools/RUN-TESTS.cmd` — **⇄ shared: Payment C1**
+
+### related — integration targets only; not started
+
+- `dotnet/Area11.Core/Models/ReturnModels.cs`
+- `dotnet/Area11.Core/Services/ReturnService.cs` — **⇄ shared: Payment C4/Money Flow**
+- `dotnet/Area11.Desktop/ViewModels/ReturnsViewModel.cs`
+- `dotnet/Area11.Desktop/Views/ReturnsView.xaml`
+- `dotnet/Area11.Core/Models/SupplierLedgerModels.cs`
+- `dotnet/Area11.Core/Services/SupplierLedgerService.cs` — **⇄ shared: Payment C4/Money Flow**
+- `dotnet/Area11.Desktop/ViewModels/SuppliersViewModel.cs`
+- `dotnet/Area11.Desktop/Views/SuppliersView.xaml`
+- `dotnet/Area11.Desktop/Views/SuppliersView.xaml.cs`
+- `dotnet/Area11.Core/Models/CustomerLedgerModels.cs`
+- `dotnet/Area11.Core/Services/CustomerLedgerService.cs` — **⇄ shared: Payment C4/Money Flow**
+- `dotnet/Area11.Desktop/ViewModels/CustomersViewModel.cs`
+- `dotnet/Area11.Desktop/Views/CustomersView.xaml`
+- `dotnet/Area11.Desktop/Views/CustomersView.xaml.cs`
+- `dotnet/Area11.Core/Models/DoctorPointsModels.cs`
+- `dotnet/Area11.Core/Services/DoctorPointsService.cs` — **⇄ shared: Payment C4/Money Flow**
+- `dotnet/Area11.Desktop/ViewModels/DoctorsViewModel.cs`
+- `dotnet/Area11.Desktop/Views/DoctorsView.xaml`
+- `dotnet/Area11.Desktop/Views/DoctorsView.xaml.cs`
+- `dotnet/Area11.Tests/AccountWalletPostingTests.cs`
+- `tools/WindowsPrintSmoke/AccountWalletSmoke.cs`
+- `dotnet/Area11.Tests/StockPostingIntegrityTests.cs` — **⇄ shared: Payment C4/Money Flow, Purchase C**
+
+## Payment C4/Money Flow
+
+### direct — inventory only
+
+- `dotnet/Area11.Core/Models/MoneyFlowModels.cs`
+- `dotnet/Area11.Core/Services/MoneyFlowService.cs`
+- `dotnet/Area11.Desktop/ViewModels/MoneyFlowViewModel.cs`
+- `dotnet/Area11.Desktop/Views/MoneyFlowView.xaml`
+- `dotnet/Area11.Desktop/Views/MoneyFlowView.xaml.cs`
+- `dotnet/Area11.Tests/MoneyFlowTests.cs`
+- `mockups/historical-money-flow-split-step.png`
+- `mockups/money-flow-option-1-pos-control-desk.png`
+- `mockups/money-flow-option-2-bank-statement.png`
+- `mockups/money-flow-option-3-audit-trail.png`
+- `mockups/money-flow-preview.html`
+
+### related — read/source dependencies only
+
+- `dotnet/Area11.Core/Models/PaymentPlanModels.cs` — **⇄ shared: Payment C1, Payment C2**
+- `dotnet/Area11.Core/Services/SaleService.cs` — **⇄ shared: Payment C2**
+- `dotnet/Area11.Core/Services/PurchaseService.cs` — **⇄ shared: Payment C2, Purchase C**
+- `dotnet/Area11.Core/Services/ReturnService.cs` — **⇄ shared: Payment C3**
+- `dotnet/Area11.Core/Services/ShiftService.cs`
+- `dotnet/Area11.Core/Services/DoctorPointsService.cs` — **⇄ shared: Payment C3**
+- `dotnet/Area11.Core/Services/OnlineLedgerService.cs` — **⇄ shared: Payment C2**
+- `dotnet/Area11.Core/Services/SafeCashService.cs`
+- `dotnet/Area11.Core/Services/CustomerLedgerService.cs` — **⇄ shared: Payment C3**
+- `dotnet/Area11.Core/Services/SupplierLedgerService.cs` — **⇄ shared: Payment C3**
+- `dotnet/Area11.Core/Services/ProvisionalReturnService.cs`
+- `dotnet/Area11.Core/Models/SafeCashModels.cs`
+- `dotnet/Area11.Desktop/ViewModels/SafeCashViewModel.cs`
+- `dotnet/Area11.Desktop/Views/SafeCashView.xaml`
+- `dotnet/Area11.Desktop/Views/SafeCashView.xaml.cs`
+- `dotnet/Area11.Desktop/ViewModels/WalletsViewModel.cs`
+- `dotnet/Area11.Desktop/Views/WalletsWindow.xaml`
+- `dotnet/Area11.Desktop/Views/WalletsWindow.xaml.cs`
+- `dotnet/Area11.Desktop/ViewModels/PendingOnlineRefundRow.cs`
+- `dotnet/Area11.Tests/StockPostingIntegrityTests.cs` — **⇄ shared: Payment C3, Purchase C**
+
+## Shared infrastructure / release files
+
+- These paths are shared release/test infrastructure, not exclusive stage ownership:
+- `dotnet/Area11.Core/Utils/AppTheme.cs`
+- `dotnet/Area11.Core/Utils/BuildInfo.cs`
+- `dotnet/Area11.Desktop/AppThemePainter.cs`
+- `dotnet/Area11.Desktop/Converters/ThemeSwatchConverter.cs`
+- `dotnet/Area11.Desktop/Resources/Theme.xaml`
+- `dotnet/Area11.Tests/AppThemeTests.cs`
+- `dotnet/Directory.Build.props`
+- `tools/RUN-TESTS.cmd`
+- `tools/check_repo.py`
+
+## Migrations — separate approval required for every file
+
+No blanket approval. These 30 untracked SQL files were present in the pre-A backup and were not edited or executed in A.
+
+- `dotnet/Area11.Core/Data/Migrations/040_operation_identity.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/041_unit_quantity_step.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/042_pos_search_layout.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/043_company_reps.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/044_places_and_customer_place.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/045_supplier_place_limit.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/046_starter_cities.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/047_company_doctors.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/048_shift_handover_acceptance.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/049_shift_leave_records.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/050_online_money_foundation.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/051_shift_difference_settlements.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/052_part4_refund_note.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/053_part4_refund_note.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/054_online_refund_legacy.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/055_shift_settlement_tag.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/056_alert_occurrences.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/057_expiry_batch_snooze.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/058_alert_legacy_identity_markers.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/059_partner_contacts_and_place_external_id.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/060_safe_cash_ledger.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/061_linked_financial_corrections.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/062_sale_void_disputes.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/063_unshifted_cash_out_exclusion.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/064_sale_loyalty_tracking.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/065_doctor_points_and_bonuses.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/066_provisional_return_rates.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/067_held_cart_doctor_attribution.sql` — **Individual review required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/068_purchase_rate_status.sql` — **Purchase-related; individual review still required; not approved/run**
+- `dotnet/Area11.Core/Data/Migrations/069_purchase_bill_details.sql` — **Purchase-related; individual review still required; not approved/run**
+
+- `dotnet/Area11.Core/Data/MigrationRunner.cs` — tracked-modified runner; separate review required; not changed in A.
+
+## Full pre-A status matrix
+
+`UNASSIGNED` does not mean deleted or safe to discard; it means this report has not established stage ownership.
+
+- ` M .github/workflows/windows-validation.yml` — UNASSIGNED — owner/stage review required
+- ` M .gitignore` — UNASSIGNED — owner/stage review required
+- ` M AGENTS.md` — UNASSIGNED — owner/stage review required
+- ` M HANDOFF.md` — UNASSIGNED — owner/stage review required
+- ` M README.md` — UNASSIGNED — owner/stage review required
+- ` M START-AREA11.bat` — UNASSIGNED — owner/stage review required
+- ` M TAKEOVER.md` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/00-ALL-NINE.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/README-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/build.py` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/fonts/NotoNaskhArabic.ttf` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/kit.py` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-01-clean-grid.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-02-dark-head.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-03-segmented.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-04-ledger.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-05-hero-pair.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-06-inset-strip.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-07-tile-mosaic.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-08-steel-band.png` — UNASSIGNED — owner/stage review required
+- `?? designs/layouts-9/mockup-09-minimum.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/DESIGN-REVIEW-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/make_mockups.py` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option1-realistic-state1-blank.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option1-realistic-state2-search.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option1-realistic-state3-cart.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option1-state1-blank.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option1-state2-search.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option1-state3-cart.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option2-realistic-state1-blank.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option2-realistic-state2-search.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option2-realistic-state3-cart.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option2-state1-blank.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option2-state2-search.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option2-state3-cart.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option3-realistic-state1-blank.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option3-realistic-state2-search.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option3-realistic-state3-cart.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option3-state1-blank.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option3-state2-search.png` — UNASSIGNED — owner/stage review required
+- `?? designs/pos-search-layouts/option3-state3-cart.png` — UNASSIGNED — owner/stage review required
+- `?? docs/ALERTS-PERMISSION-PC-CHECKS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/ALERTS-WORKLOG-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/AREA11-COMPLETE-TESTING-GUIDE.html` — UNASSIGNED — owner/stage review required
+- ` M docs/AREA11-MASTER-SPEC.md` — UNASSIGNED — owner/stage review required
+- `?? docs/AREA11A-READ-ONLY-AUDIT.md` — UNASSIGNED — owner/stage review required
+- `?? docs/C1-PAYMENT-PLAN-VALIDATION-URDU.md` — Payment C1
+- `?? docs/C3-PAYMENT-PLAN-FOUNDATION-URDU.md` — Payment C3
+- `?? docs/CART-ITEM-PRICING-COLUMNS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/CART-QUANTITY-EDIT-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/CHECKLIST-URDU.html` — UNASSIGNED — owner/stage review required
+- ` M docs/CHECKLIST-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/CLOUD-SYNC.md` — UNASSIGNED — owner/stage review required
+- ` M docs/CURRENT-STATUS-AND-EVIDENCE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/DASHBOARD-LAYOUT-PERIODS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/DASHBOARD-LAYOUTS-AND-WALLETS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/DRAWER-LEFT-OPEN-WARNING-PROPOSAL-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/GUIDE-READING-NAV-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/HANDOVER-2026-12-18.md` — UNASSIGNED — owner/stage review required
+- `?? docs/HANDOVER-2026-12-22.md` — UNASSIGNED — owner/stage review required
+- ` M docs/INSTALL-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/INSTALL.md` — UNASSIGNED — owner/stage review required
+- `?? docs/ONLINE-MONEY-23-REVIEW-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/OWNER-DECISIONS.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-10-ACCEPTANCE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-7-ACCEPTANCE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-7-COUNTER-PROFILE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-9-OPEN-LIMITS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-9-PAGE-PREVIEW-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-9-SECOND-HALF-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-A-ORIGINAL-PRICE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-A-SHELF-PRICE-SAVE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-B-COMPANY-SHEET-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-B-SUPPLIER-CUSTOMER-BUTTONS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-B3-MULTI-REPS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-C-ONE-NEW-BUTTON-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-D-CUSTOMER-PLACE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-E-SUPPLIER-EDIT-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-F-SUPPLIER-CITY-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-G-MULTI-PHOTO-AND-EDIT-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-H-STATEMENT-DATES-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PART-P3-BILL-IDENTITY-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-01-ONLINE-FOUNDATION-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-02-ONLINE-ONE-ROAD-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-03-PC-THREE-TESTS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-04-REFUND-AND-ONE-ID-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-05-ADVANCE-AND-EXPENSE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-06A-ONLINE-TRANSFER-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-06A-SUPPLIER-BUTTON-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-06B-WALLET-RECONCILE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PHASE-07-DASHBOARD-AND-STOCK-BOXES-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/POINT-2-CORRECTIONS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PORTION-3-DURABLE-IDENTITY-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PORTION-4-CASH-ROUTES-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/POS-PHASE4-EVIDENCE.md` — UNASSIGNED — owner/stage review required
+- `?? docs/POS-SEARCH-LAYOUTS-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/PROGRESS.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PROMPT-ROMAN-CHAIN-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/PURCHASE-C-COMPLETION-ROADMAP-URDU.md` — Purchase C
+- ` M docs/REMAINING-16-PORTIONS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/ROMAN-2-PLAN-ANALYSIS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/ROMAN-BATCH-PC-CHECKS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/ROMAN-FULL-PLANNING-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/ROMAN-POINT-1-2-ANALYSIS-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/ROMAN-POINT-1-HANDOVER-ACCEPTANCE-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/RULES-MATRIX.md` — UNASSIGNED — owner/stage review required
+- `?? docs/SHIFT-LEAVE-WARNING-REPORT-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/SHIFT-LEAVE-WARNING-SPEC-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/TEN-DECISIONS-PLAN-AND-CART-REMOVE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/THEME-APPEARANCE-URDU.md` — UNASSIGNED — owner/stage review required
+- ` M docs/USER-GUIDE-URDU.html` — UNASSIGNED — owner/stage review required
+- ` M docs/USER-GUIDE-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/VERSION-10-PACKAGE.md` — UNASSIGNED — owner/stage review required
+- `?? docs/VERSION-11-POS-SEARCH-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/VERSION-9-PACKAGE.md` — UNASSIGNED — owner/stage review required
+- ` M docs/VERSIONS.md` — UNASSIGNED — owner/stage review required
+- ` M docs/evidence/README-URDU.md` — UNASSIGNED — owner/stage review required
+- `?? docs/evidence/portion-3-windows-annotations.json` — UNASSIGNED — owner/stage review required
+- `?? docs/evidence/portion-3-windows-run.json` — UNASSIGNED — owner/stage review required
+- ` M docs/guide-prototype/book.html` — UNASSIGNED — owner/stage review required
+- ` M docs/guide/guide-source.json` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Data/MigrationRunner.cs` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/040_operation_identity.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/041_unit_quantity_step.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/042_pos_search_layout.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/043_company_reps.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/044_places_and_customer_place.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/045_supplier_place_limit.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/046_starter_cities.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/047_company_doctors.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/048_shift_handover_acceptance.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/049_shift_leave_records.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/050_online_money_foundation.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/051_shift_difference_settlements.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/052_part4_refund_note.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/053_part4_refund_note.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/054_online_refund_legacy.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/055_shift_settlement_tag.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/056_alert_occurrences.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/057_expiry_batch_snooze.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/058_alert_legacy_identity_markers.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/059_partner_contacts_and_place_external_id.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/060_safe_cash_ledger.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/061_linked_financial_corrections.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/062_sale_void_disputes.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/063_unshifted_cash_out_exclusion.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/064_sale_loyalty_tracking.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/065_doctor_points_and_bonuses.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/066_provisional_return_rates.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/067_held_cart_doctor_attribution.sql` — MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/068_purchase_rate_status.sql` — Purchase C; MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Data/Migrations/069_purchase_bill_details.sql` — Purchase C; MIGRATION — individual review required
+- `?? dotnet/Area11.Core/Models/AccountPaymentPlanModels.cs` — Payment C3
+- `?? dotnet/Area11.Core/Models/AlertIdentityKeys.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Models/AlertLocalState.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/AlertModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/AuditModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/Catalog.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Models/CompanyDoctorModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/CustomerEditModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/CustomerLedgerModels.cs` — Payment C3
+- `?? dotnet/Area11.Core/Models/DoctorPointsModels.cs` — Payment C3
+- ` M dotnet/Area11.Core/Models/ExpenseModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/ExternalDocumentModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/ImportModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/MasterFoundationModels.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Models/MoneyFlowModels.cs` — Payment C4/Money Flow
+- `?? dotnet/Area11.Core/Models/MultiPhotoSaveModels.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Models/OperationIdentityModels.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Models/PaymentPlanModels.cs` — ⇄ shared: Payment C1, Payment C2, Payment C4/Money Flow
+- `?? dotnet/Area11.Core/Models/PlaceModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/Product.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/ProductHistoryModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/ProvisionalModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/PurchaseModels.cs` — ⇄ shared: Payment C2, Purchase C
+- ` M dotnet/Area11.Core/Models/RepModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/ReturnModels.cs` — Payment C3
+- `?? dotnet/Area11.Core/Models/ReturnPaymentPlanModels.cs` — Payment C3
+- `?? dotnet/Area11.Core/Models/SafeCashModels.cs` — Payment C4/Money Flow
+- `?? dotnet/Area11.Core/Models/SaleExceptionModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/SaleHistoryModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/SaleModels.cs` — Payment C2
+- `?? dotnet/Area11.Core/Models/ShiftHandoverAcceptance.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Models/ShiftLeaveRecord.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/ShiftModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/StockModels.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Models/SupplierEditModels.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Models/SupplierLedgerModels.cs` — Payment C3
+- ` M dotnet/Area11.Core/Models/SyncModels.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/AccountPaymentPlanValidator.cs` — Payment C3
+- `?? dotnet/Area11.Core/Services/AdvancePolicy.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/AlertLocalStateStore.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/AlertService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/AppLabelService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/AuditHistoryService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/AuthService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/BookCheckService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/CashShiftGuard.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/CustomerLedgerService.cs` — ⇄ shared: Payment C3, Payment C4/Money Flow
+- ` M dotnet/Area11.Core/Services/CustomerSettlementLedger.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/DashboardLayouts.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/DashboardService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/DoctorPointsService.cs` — ⇄ shared: Payment C3, Payment C4/Money Flow
+- ` M dotnet/Area11.Core/Services/DraftService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/EditConcurrency.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ExpenseService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ExternalDocumentService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/FocusGuardService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/HoldCartService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ImportService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/InstallService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/MoneyFlowService.cs` — Payment C4/Money Flow
+- `?? dotnet/Area11.Core/Services/OnlineLedgerService.cs` — ⇄ shared: Payment C2, Payment C4/Money Flow
+- `?? dotnet/Area11.Core/Services/OnlineReference.cs` — Payment C2
+- `?? dotnet/Area11.Core/Services/OnlineTransferService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/OperationIdentityService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/OwnerAccess.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/PackagingPolicy.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/PartnerService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/PaymentPlanValidationReport.cs` — Payment C1
+- `?? dotnet/Area11.Core/Services/PaymentPlanValidator.cs` — ⇄ shared: Payment C1, Payment C2
+- ` M dotnet/Area11.Core/Services/PermissionDocumentation.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/PermissionService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/PhotoService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/PlaceService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ProductHistoryLiveState.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ProductHistoryService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ProductService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ProvisionalReceiptService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ProvisionalReturnService.cs` — Payment C4/Money Flow
+- ` M dotnet/Area11.Core/Services/PurchaseService.cs` — ⇄ shared: Payment C2, Payment C4/Money Flow, Purchase C
+- ` M dotnet/Area11.Core/Services/ReceiptService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/RepService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ReportService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/ReturnPaymentPlanValidator.cs` — Payment C3
+- ` M dotnet/Area11.Core/Services/ReturnService.cs` — ⇄ shared: Payment C3, Payment C4/Money Flow
+- `?? dotnet/Area11.Core/Services/SafeCashService.cs` — Payment C4/Money Flow
+- `?? dotnet/Area11.Core/Services/SaleExceptionService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/SaleHistoryService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/SaleService.cs` — ⇄ shared: Payment C2, Payment C4/Money Flow
+- ` M dotnet/Area11.Core/Services/SettingsService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/ShiftLeaveService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/ShiftService.cs` — Payment C4/Money Flow
+- ` M dotnet/Area11.Core/Services/StockService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/StockTakeService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/SupplierLedgerService.cs` — ⇄ shared: Payment C3, Payment C4/Money Flow
+- ` M dotnet/Area11.Core/Services/SyncService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Services/TenderPolicy.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/TimeCorrectionService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Services/WorkbookService.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Utils/AppPaths.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Utils/AppTheme.cs` — shared infrastructure
+- ` M dotnet/Area11.Core/Utils/BindingWatch.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Utils/BuildInfo.cs` — shared infrastructure
+- ` M dotnet/Area11.Core/Utils/EmptyPage.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Utils/GuideReadingOrder.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Utils/LineMoneyDisplay.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Core/Utils/LogService.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Core/Utils/QuantityStep.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/App.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/AppServices.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/AppThemePainter.cs` — shared infrastructure
+- ` M dotnet/Area11.Desktop/Area11.Desktop.csproj` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Converters/CardMarginConverter.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Converters/StockLowConverter.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Converters/ThemeSwatchConverter.cs` — shared infrastructure
+- ` M dotnet/Area11.Desktop/CrashReporter.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ExternalDocumentDoor.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/PagePreviewDoor.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/PrintPreviewDoor.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/ProductDetailDoor.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Program.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Resources/Guide/guide.json` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Resources/Theme.xaml` — shared infrastructure
+- ` M dotnet/Area11.Desktop/Resources/area11.ico` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/ViewModels/AccountPaymentChoice.cs` — Payment C3
+- ` M dotnet/Area11.Desktop/ViewModels/AlertsViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/AuditViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/BackupViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/CatalogWindowViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/CustomersViewModel.cs` — Payment C3
+- ` M dotnet/Area11.Desktop/ViewModels/DashboardViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/DoctorsViewModel.cs` — Payment C3
+- ` M dotnet/Area11.Desktop/ViewModels/DraftsViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ExpensesViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ImportExportViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/LinePricingViewModel.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/ViewModels/MoneyFlowViewModel.cs` — Payment C4/Money Flow
+- ` M dotnet/Area11.Desktop/ViewModels/PartnersViewModel.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/ViewModels/PendingOnlineRefundRow.cs` — Payment C4/Money Flow
+- ` M dotnet/Area11.Desktop/ViewModels/PhotoGalleryViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/PosViewModel.cs` — Payment C2
+- ` M dotnet/Area11.Desktop/ViewModels/PrintPreviewViewModel.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/ViewModels/ProductDetailViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ProductHistoryViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ProvisionalViewModel.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/ViewModels/PurchaseCashConfirmation.cs` — ⇄ shared: Payment C2, Purchase C
+- ` M dotnet/Area11.Desktop/ViewModels/PurchasesViewModel.cs` — ⇄ shared: Payment C2, Purchase C
+- ` M dotnet/Area11.Desktop/ViewModels/RecoveryViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ReorderViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ReportsViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ReturnsViewModel.cs` — Payment C3
+- `?? dotnet/Area11.Desktop/ViewModels/SafeCashViewModel.cs` — Payment C4/Money Flow
+- ` M dotnet/Area11.Desktop/ViewModels/SaleHistoryViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/SaleSuccessViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/SettingsViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ShellViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/ShiftViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/StockTakeViewModel.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/ViewModels/SuppliersViewModel.cs` — Payment C3
+- ` M dotnet/Area11.Desktop/ViewModels/UnitWindowViewModel.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/ViewModels/WalletsViewModel.cs` — Payment C4/Money Flow
+- `?? dotnet/Area11.Desktop/Views/AccountPaymentView.xaml` — Payment C3
+- `?? dotnet/Area11.Desktop/Views/AccountPaymentView.xaml.cs` — Payment C3
+- ` M dotnet/Area11.Desktop/Views/AlertsView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/AlertsView.xaml.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/ArrowFieldNavigation.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/AuditView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/AuditView.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/BackupView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/CatalogWindow.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/CustomerLifetimeProfitView.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/CustomerLifetimeProfitView.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/CustomersView.xaml` — Payment C3
+- ` M dotnet/Area11.Desktop/Views/CustomersView.xaml.cs` — Payment C3
+- ` M dotnet/Area11.Desktop/Views/DashboardView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/DashboardView.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/DoctorsView.xaml` — Payment C3
+- ` M dotnet/Area11.Desktop/Views/DoctorsView.xaml.cs` — Payment C3
+- `?? dotnet/Area11.Desktop/Views/DrawerLeaveWindow.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/DrawerLeaveWindow.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ExpenseCategoriesWindow.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ExpensesView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ExternalPeriodWindow.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ExternalPeriodWindow.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/GuideView.Preferences.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/GuideView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/GuideView.xaml.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/HandoverAcceptWindow.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/HandoverAcceptWindow.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/HeaderSectionTabs.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ImportExportView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/LinePricingWindow.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/LoginWindow.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/LoginWindow.xaml.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/MoneyFlowView.xaml` — Payment C4/Money Flow
+- `?? dotnet/Area11.Desktop/Views/MoneyFlowView.xaml.cs` — Payment C4/Money Flow
+- `?? dotnet/Area11.Desktop/Views/PagePreviewWindow.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/PagePreviewWindow.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/PartnersView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/PartnersView.xaml.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/PersonCardView.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/PersonCardView.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/PhotoGalleryWindow.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/PosView.xaml` — Payment C2
+- ` M dotnet/Area11.Desktop/Views/PosView.xaml.cs` — Payment C2
+- ` M dotnet/Area11.Desktop/Views/PrintPreviewWindow.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/ProductDetailWindow.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/ProductDetailWindow.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ProductEditorWindow.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ProductsView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ProductsView.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ProvisionalView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/PurchasesView.xaml` — ⇄ shared: Payment C2, Purchase C
+- ` M dotnet/Area11.Desktop/Views/RecoveryView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ReturnsView.xaml` — Payment C3
+- `?? dotnet/Area11.Desktop/Views/SafeCashView.xaml` — Payment C4/Money Flow
+- `?? dotnet/Area11.Desktop/Views/SafeCashView.xaml.cs` — Payment C4/Money Flow
+- ` M dotnet/Area11.Desktop/Views/SaleHistoryView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/SaleSuccessWindow.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/SettingsView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ShellWindow.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ShellWindow.xaml.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/ShiftView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/StockTakeView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/Views/SuppliersView.xaml` — Payment C3
+- ` M dotnet/Area11.Desktop/Views/SuppliersView.xaml.cs` — Payment C3
+- ` M dotnet/Area11.Desktop/Views/UnitWindow.xaml` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Desktop/Views/WalletsWindow.xaml` — Payment C4/Money Flow
+- `?? dotnet/Area11.Desktop/Views/WalletsWindow.xaml.cs` — Payment C4/Money Flow
+- ` M dotnet/Area11.Desktop/Views/WriteOffView.xaml` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/WhatsAppFlow.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Desktop/WindowsExternalDocumentDoor.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/AccountPaymentPlanValidatorTests.cs` — Payment C3
+- `?? dotnet/Area11.Tests/AccountWalletPostingTests.cs` — Payment C3
+- `?? dotnet/Area11.Tests/AlertIdentityLocalStateTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/AlertKindTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/AlertTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/AppLabelTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/AppThemeTests.cs` — shared infrastructure
+- ` M dotnet/Area11.Tests/AuditViewerTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/AutomaticDraftPostingTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/BookCheckTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/BulkAndAuditAccessTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/BulkPrintTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/CompanySheetPointBTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/CounterGridMarginTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/CounterPostingIntegrityTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/CounterSearchMarkerTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/CustomFieldTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/CustomerCreateTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/CustomerCurrentAccessTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/CustomerEditTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/CustomerLedgerTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/CustomerPlacePointDTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/DashboardLayoutTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/DashboardTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/DoctorPointsTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/DraftTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/EncryptedBackupTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ExpenseTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ExpenseVisibilityTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/ExpirySnoozeTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ExternalPeriodTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ExtraDiscountTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/FullscreenSaveOutcomeTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/GuideReadingOrderTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/HoldCartDoctorTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ImportTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/InstallTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/LedgerOutcomeFaultTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/LedgerPostingIntegrityTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/LedgerReadBoundaryTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/LoyaltyTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/MigrationTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/MoneyFlowTests.cs` — Payment C4/Money Flow
+- `?? dotnet/Area11.Tests/MultiPhotoAndEditPointGTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/NegativeStockPolicyTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OneNewButtonTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OnlineLedgerTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OnlineMoneyFoundationTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OnlineReferenceTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OnlineRefundTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OnlineTransferTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OperationIdentityCashRoutesTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OperationIdentityTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/OwnerCustomerKhataTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/PackagingUnitsTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/Part5AdvanceAndExpenseTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/PartnerTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/PaymentIntegrationTests.cs` — Payment C2
+- `?? dotnet/Area11.Tests/PaymentPlanValidatorTests.cs` — Payment C1
+- ` M dotnet/Area11.Tests/PhotoCurrentAccessTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/PhotoFileFaultTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/PhotoIntegrityTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/PhotoTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/PosOriginalPriceTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ProvisionalCurrentAccessTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ProvisionalPostingFaultTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ProvisionalReconciliationTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ProvisionalTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/PurchaseAndCountIdentityTests.cs` — Purchase C
+- `?? dotnet/Area11.Tests/PurchaseBillDetailsTests.cs` — Purchase C
+- `?? dotnet/Area11.Tests/PurchaseCashReviewTests.cs` — Purchase C
+- `?? dotnet/Area11.Tests/PurchaseCreditLimitTests.cs` — Purchase C
+- ` M dotnet/Area11.Tests/PurchasePreparationTests.cs` — Purchase C
+- ` M dotnet/Area11.Tests/PurchaseReadVisibilityTests.cs` — Purchase C
+- ` M dotnet/Area11.Tests/PurchaseTests.cs` — Purchase C
+- `?? dotnet/Area11.Tests/PurchaseWalletTests.cs` — Purchase C
+- `?? dotnet/Area11.Tests/QuantityStepTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/QuietSettingsTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/RecoveryReportAccessTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/RecoveryTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/RepTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ReportTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/ReturnPaymentPlanValidatorTests.cs` — Payment C3
+- ` M dotnet/Area11.Tests/ReturnTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/RomanVAlertTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/SafeCashTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/SaleCompletionTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/SaleExceptionTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/SaleHistoryTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/SaleIdentityTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/SettingsTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/ShelfPriceSaveTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/ShiftAuditFocusTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ShiftCurrentAccessTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ShiftDiscrepancyTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ShiftHandoverTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/ShiftLeaveTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/ShiftOnlineReconcileTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ShiftSummaryTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/ShiftTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/SingleInstanceTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/SplitPaymentTests.cs` — ⇄ shared: Payment C1, Payment C2, Purchase C
+- `?? dotnet/Area11.Tests/StockBoxViewTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/StockMismatchAlertTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/StockPostingIntegrityTests.cs` — ⇄ shared: Payment C3, Payment C4/Money Flow, Purchase C
+- ` M dotnet/Area11.Tests/SupplierAccountingAccessTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/SupplierCityPointFTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/SupplierCutoffTests.cs` — UNASSIGNED — owner/stage review required
+- `?? dotnet/Area11.Tests/SupplierEditPointETests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/SupplierLedgerTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/TaxStatementTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/TestData.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Area11.Tests/WorkbookTests.cs` — UNASSIGNED — owner/stage review required
+- ` M dotnet/Directory.Build.props` — shared infrastructure
+- `?? mockups/historical-money-flow-split-step.png` — Payment C4/Money Flow
+- `?? mockups/money-flow-option-1-pos-control-desk.png` — Payment C4/Money Flow
+- `?? mockups/money-flow-option-2-bank-statement.png` — Payment C4/Money Flow
+- `?? mockups/money-flow-option-3-audit-trail.png` — Payment C4/Money Flow
+- `?? mockups/money-flow-preview.html` — Payment C4/Money Flow
+- ` M tools/MAKE-INSTALLER.cmd` — UNASSIGNED — owner/stage review required
+- ` M tools/MAKE-SETUP.cmd` — UNASSIGNED — owner/stage review required
+- ` M tools/RUN-TESTS.cmd` — ⇄ shared: Payment C1, Payment C3; shared infrastructure
+- ` M tools/SEND-REPORT.cmd` — UNASSIGNED — owner/stage review required
+- `?? tools/WindowsPrintSmoke/AccountWalletSmoke.cs` — Payment C3
+- `?? tools/WindowsPrintSmoke/ArrowFieldNavigationSmoke.cs` — UNASSIGNED — owner/stage review required
+- `?? tools/WindowsPrintSmoke/AuditLayoutSmoke.cs` — UNASSIGNED — owner/stage review required
+- `?? tools/WindowsPrintSmoke/DashboardLayoutSmoke.cs` — UNASSIGNED — owner/stage review required
+- `?? tools/WindowsPrintSmoke/PosGridSmoke.cs` — UNASSIGNED — owner/stage review required
+- ` M tools/WindowsPrintSmoke/Program.cs` — UNASSIGNED — owner/stage review required
+- ` M tools/build_rules_matrix.py` — UNASSIGNED — owner/stage review required
+- ` M tools/check_counter_autoprint_source_negative.py` — UNASSIGNED — owner/stage review required
+- ` M tools/check_counter_posting_source_negative.py` — UNASSIGNED — owner/stage review required
+- ` M tools/check_direct_windows_print_source_negative.py` — UNASSIGNED — owner/stage review required
+- ` M tools/check_pdf_export_source_negative.py` — UNASSIGNED — owner/stage review required
+- ` M tools/check_product_history_live_source_negative.py` — UNASSIGNED — owner/stage review required
+- ` M tools/check_repo.py` — shared infrastructure
+- ` M tools/check_windows_v1201_source_negative.py` — UNASSIGNED — owner/stage review required
+- ` M tools/install/Area11.iss` — UNASSIGNED — owner/stage review required
+- ` M tools/install/install.ps1` — UNASSIGNED — owner/stage review required
+- ` M tools/install/uninstall.ps1` — UNASSIGNED — owner/stage review required
+- ` M tools/make_checklist.py` — UNASSIGNED — owner/stage review required
+- ` M tools/make_icon.py` — UNASSIGNED — owner/stage review required
+
+## Boundaries
+
+- Purchase C and Payment C remain incomplete pending Windows/WPF/runtime and owner acceptance.
+- C3 original six-screen transactional/UI integration, D, and C4/Money Flow were not started.
+- No file was deleted, reset, cleaned, stashed, checked out, or staged by this report.

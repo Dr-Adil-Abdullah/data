@@ -1,0 +1,1075 @@
+Local base: 2e1146bc08ee36ca56d60ab1b4114cc7e2934b16
+Remote tip: 4899ac4cca9a794c81f692f73ebb8b3ff186bf55
+The local base is an ancestor of the remote tip; the remote branch has 425 later commits.
+The remote tip is not a clean copy of the old local base and contains later unrelated work.
+
+ .github/workflows/windows-validation.yml           |  220 +-
+ .gitignore                                         |    7 +
+ AGENTS.md                                          |  121 +-
+ HANDOFF.md                                         |  224 +-
+ README.md                                          |    4 +-
+ START-AREA11.bat                                   |   98 +-
+ TAKEOVER.md                                        |    2 +-
+ designs/docs-layout-review/01-home-wide.png        |  Bin 140051 -> 0 bytes
+ designs/docs-layout-review/02-home-small.png       |  Bin 90197 -> 0 bytes
+ designs/docs-layout-review/03-fields-wide.png      |  Bin 206951 -> 0 bytes
+ designs/docs-layout-review/04-fields-small.png     |  Bin 98388 -> 0 bytes
+ designs/docs-layout-review/05-article-wide.png     |  Bin 186255 -> 0 bytes
+ .../06-article-small-overlay.png                   |  Bin 118865 -> 0 bytes
+ designs/docs-layout-review/reference.jpg           |  Bin 174098 -> 0 bytes
+ designs/layouts-9/README-URDU.md                   |   57 +
+ designs/layouts-9/build.py                         |  684 +++++
+ designs/layouts-9/fonts/NotoNaskhArabic.ttf        |  Bin 0 -> 307592 bytes
+ designs/layouts-9/kit.py                           |  574 ++++
+ designs/pos-search-layouts/DESIGN-REVIEW-URDU.md   |  102 +
+ designs/pos-search-layouts/make_mockups.py         |  349 +++
+ docs/ALERTS-PERMISSION-PC-CHECKS-URDU.md           |  114 +
+ docs/ALERTS-WORKLOG-URDU.md                        |   54 +
+ docs/AREA11-COMPLETE-TESTING-GUIDE.html            |  875 ++++++
+ docs/AREA11-MASTER-SPEC.md                         |   42 +-
+ docs/AREA11A-READ-ONLY-AUDIT.md                    |  126 +
+ docs/C1-PAYMENT-PLAN-VALIDATION-URDU.md            |   54 +
+ docs/C3-RETURN-SPLIT-PLANNER-URDU.md               |   46 +
+ docs/CART-ITEM-PRICING-COLUMNS-URDU.md             |   49 +
+ docs/CART-QUANTITY-EDIT-URDU.md                    |   62 +
+ docs/CHECKLIST-URDU.html                           |   14 +-
+ docs/CHECKLIST-URDU.md                             |   12 +-
+ docs/CLOUD-SYNC.md                                 |    8 +-
+ docs/COMPLETE-STEP-BY-STEP-GUIDELINE.html          | 1272 +++++++++
+ docs/CURRENT-STATUS-AND-EVIDENCE-URDU.md           |   85 +-
+ docs/DASHBOARD-LAYOUT-PERIODS-URDU.md              |   29 +
+ docs/DASHBOARD-LAYOUTS-AND-WALLETS-URDU.md         |   19 +
+ docs/DRAWER-LEFT-OPEN-WARNING-PROPOSAL-URDU.md     |  217 ++
+ docs/GUIDE-READING-NAV-URDU.md                     |   39 +
+ docs/HANDOVER-2026-12-18.md                        |   60 +
+ docs/HANDOVER-2026-12-22.md                        |   76 +
+ docs/INSTALL-URDU.md                               |   12 +-
+ docs/INSTALL.md                                    |   20 +-
+ docs/ONLINE-MONEY-23-REVIEW-URDU.md                |   82 +
+ docs/OWNER-DECISIONS.md                            |  170 +-
+ docs/OWNER-PAYMENT-RULES.md                        |   91 +
+ docs/PART-10-ACCEPTANCE-URDU.md                    |   42 +
+ docs/PART-7-ACCEPTANCE-URDU.md                     |   47 +
+ docs/PART-7-COUNTER-PROFILE-URDU.md                |   77 +
+ docs/PART-9-OPEN-LIMITS-URDU.md                    |   35 +
+ docs/PART-9-PAGE-PREVIEW-URDU.md                   |   62 +
+ docs/PART-9-SECOND-HALF-URDU.md                    |   79 +
+ docs/PART-A-ORIGINAL-PRICE-URDU.md                 |   66 +
+ docs/PART-A-SHELF-PRICE-SAVE-URDU.md               |   76 +
+ docs/PART-B-COMPANY-SHEET-URDU.md                  |  120 +
+ docs/PART-B-SUPPLIER-CUSTOMER-BUTTONS-URDU.md      |   59 +
+ docs/PART-B3-MULTI-REPS-URDU.md                    |   92 +
+ docs/PART-C-ONE-NEW-BUTTON-URDU.md                 |   59 +
+ docs/PART-D-CUSTOMER-PLACE-URDU.md                 |   67 +
+ docs/PART-E-SUPPLIER-EDIT-URDU.md                  |   73 +
+ docs/PART-F-SUPPLIER-CITY-URDU.md                  |   71 +
+ docs/PART-G-MULTI-PHOTO-AND-EDIT-URDU.md           |  112 +
+ docs/PART-H-STATEMENT-DATES-URDU.md                |   68 +
+ docs/PART-P3-BILL-IDENTITY-URDU.md                 |   82 +
+ docs/PART1-LOCATION-NAMES-URDU.md                  |   25 +
+ docs/PART2-OWNER-LOCATION-GUIDE-URDU.md            |  256 ++
+ docs/PART2-PRODUCT-LOCATIONS-URDU.md               |   80 +
+ docs/PART4-TRANSFER-ADJUSTMENT-URDU.md             |   46 +
+ docs/PART6-FINAL-REPORT-URDU.md                    |   39 +
+ docs/PART6-LOCATION-WORKBOOK-URDU.md               |   67 +
+ ...PART6-OWNER-QUESTIONS-LOCATION-WORKBOOK-URDU.md |   15 +
+ ...PART6-OWNER-QUESTIONS-STOCK-CORRECTIONS-URDU.md |   22 +
+ docs/PHASE-01-ONLINE-FOUNDATION-URDU.md            |  126 +
+ docs/PHASE-02-ONLINE-ONE-ROAD-URDU.md              |  137 +
+ docs/PHASE-03-PC-THREE-TESTS-URDU.md               |   82 +
+ docs/PHASE-04-REFUND-AND-ONE-ID-URDU.md            |  124 +
+ docs/PHASE-05-ADVANCE-AND-EXPENSE-URDU.md          |  142 +
+ docs/PHASE-06A-ONLINE-TRANSFER-URDU.md             |  108 +
+ docs/PHASE-06A-SUPPLIER-BUTTON-URDU.md             |   69 +
+ docs/PHASE-06B-WALLET-RECONCILE-URDU.md            |  128 +
+ docs/PHASE-07-DASHBOARD-AND-STOCK-BOXES-URDU.md    |   91 +
+ docs/POINT-2-CORRECTIONS-URDU.md                   |   64 +
+ docs/PORTION-3-DURABLE-IDENTITY-URDU.md            |   95 +
+ docs/PORTION-4-CASH-ROUTES-URDU.md                 |   99 +
+ docs/POS-PHASE4-EVIDENCE.md                        |    6 +-
+ docs/POS-PHASE4-PART27-URDU.md                     |    2 +-
+ docs/POS-PHASE4-RECORD-WRITE-CURRENT-REVIEW.md     |    4 +-
+ docs/POS-SEARCH-LAYOUTS-URDU.md                    |   64 +
+ docs/PROGRESS.md                                   |   12 +-
+ docs/PROMPT-ROMAN-CHAIN-URDU.md                    |  206 ++
+ docs/REMAINING-16-PORTIONS-URDU.md                 |    4 +-
+ docs/ROMAN-2-PLAN-ANALYSIS-URDU.md                 |  102 +
+ docs/ROMAN-BATCH-PC-CHECKS-URDU.md                 |   74 +
+ docs/ROMAN-FULL-PLANNING-URDU.md                   |  230 ++
+ docs/ROMAN-POINT-1-2-ANALYSIS-URDU.md              |  381 +++
+ docs/ROMAN-POINT-1-HANDOVER-ACCEPTANCE-URDU.md     |  120 +
+ docs/RULES-MATRIX.md                               |    6 +-
+ docs/SHIFT-LEAVE-WARNING-REPORT-URDU.md            |  109 +
+ docs/SHIFT-LEAVE-WARNING-SPEC-URDU.md              |  240 ++
+ docs/TEN-DECISIONS-PLAN-AND-CART-REMOVE-URDU.md    |   13 +
+ docs/THEME-APPEARANCE-URDU.md                      |   66 +
+ docs/USER-GUIDE-URDU.html                          |   22 +-
+ docs/USER-GUIDE-URDU.md                            |   45 +-
+ docs/VERSION-10-PACKAGE.md                         |   53 +
+ docs/VERSION-11-POS-SEARCH-URDU.md                 |   34 +
+ docs/VERSION-9-PACKAGE.md                          |   40 +
+ docs/VERSIONS.md                                   |   69 +-
+ docs/evidence/README-URDU.md                       |   12 +
+ docs/evidence/portion-3-windows-annotations.json   |    1 +
+ docs/evidence/portion-3-windows-run.json           |    1 +
+ docs/guide-prototype/book.html                     |    2 +-
+ docs/guide/guide-source.json                       |  109 +-
+ dotnet/Area11.Core/Data/MigrationRunner.cs         |   89 +-
+ dotnet/Area11.Core/Data/Migrations/001_core.sql    |    2 +-
+ .../Data/Migrations/040_operation_identity.sql     |   19 +
+ .../Data/Migrations/041_unit_quantity_step.sql     |    7 +
+ .../Data/Migrations/042_pos_search_layout.sql      |    5 +
+ .../Data/Migrations/043_company_reps.sql           |   30 +
+ .../Migrations/044_places_and_customer_place.sql   |   40 +
+ .../Data/Migrations/045_supplier_place_limit.sql   |   28 +
+ .../Data/Migrations/046_starter_cities.sql         |   32 +
+ .../Data/Migrations/047_company_doctors.sql        |   35 +
+ .../Migrations/048_shift_handover_acceptance.sql   |   55 +
+ .../Data/Migrations/049_shift_leave_records.sql    |   78 +
+ .../Migrations/050_online_money_foundation.sql     |  140 +
+ .../051_shift_difference_settlements.sql           |   70 +
+ .../Data/Migrations/052_part4_refund_note.sql      |   14 +
+ .../Data/Migrations/053_part4_refund_note.sql      |    5 +
+ .../Data/Migrations/054_online_refund_legacy.sql   |   59 +
+ .../Data/Migrations/055_shift_settlement_tag.sql   |   48 +
+ .../Data/Migrations/056_alert_occurrences.sql      |   19 +
+ .../Data/Migrations/057_expiry_batch_snooze.sql    |    3 +
+ .../058_alert_legacy_identity_markers.sql          |   20 +
+ .../059_partner_contacts_and_place_external_id.sql |   35 +
+ .../Data/Migrations/060_safe_cash_ledger.sql       |  153 ++
+ .../061_linked_financial_corrections.sql           |   56 +
+ .../Data/Migrations/062_sale_void_disputes.sql     |  176 ++
+ .../063_unshifted_cash_out_exclusion.sql           |   11 +
+ .../Data/Migrations/064_sale_loyalty_tracking.sql  |   11 +
+ .../Migrations/065_doctor_points_and_bonuses.sql   |  155 ++
+ .../Migrations/066_provisional_return_rates.sql    |    5 +
+ .../067_held_cart_doctor_attribution.sql           |    5 +
+ .../Data/Migrations/068_purchase_rate_status.sql   |    3 +
+ .../Data/Migrations/069_purchase_bill_details.sql  |   43 +
+ .../Data/Migrations/070_supplier_return_split.sql  |   19 +
+ .../Data/Migrations/071_purchase_history.sql       |    8 +
+ .../Data/Migrations/072_physical_audit.sql         |  112 +
+ .../Data/Migrations/073_audit_layout_popup.sql     |   11 +
+ .../Data/Migrations/074_part4_stock_operations.sql |   53 +
+ .../Data/Migrations/075_part5_stock_locations.sql  |  141 +
+ .../Data/Migrations/076_lifecycle_close.sql        |    8 +
+ .../Data/Migrations/900_part1_locations.sql        |  131 +
+ .../Data/Migrations/901_product_locations.sql      |   66 +
+ .../Area11.Core/Models/AccountPaymentPlanModels.cs |   21 +
+ dotnet/Area11.Core/Models/AlertIdentityKeys.cs     |   89 +
+ dotnet/Area11.Core/Models/AlertLocalState.cs       |   21 +
+ dotnet/Area11.Core/Models/AlertModels.cs           |  105 +-
+ dotnet/Area11.Core/Models/AuditModels.cs           |   37 +-
+ dotnet/Area11.Core/Models/Catalog.cs               |   48 +-
+ dotnet/Area11.Core/Models/CompanyDoctorModels.cs   |  120 +
+ dotnet/Area11.Core/Models/CustomerEditModels.cs    |   34 +-
+ dotnet/Area11.Core/Models/CustomerLedgerModels.cs  |   67 +-
+ dotnet/Area11.Core/Models/DoctorPointsModels.cs    |   76 +
+ dotnet/Area11.Core/Models/ExpenseModels.cs         |   32 +-
+ .../Area11.Core/Models/ExternalDocumentModels.cs   |   75 +
+ dotnet/Area11.Core/Models/ImportModels.cs          |   34 +
+ .../Models/LocationStockWorkbookModels.cs          |  138 +
+ .../Area11.Core/Models/MasterFoundationModels.cs   |   13 +
+ dotnet/Area11.Core/Models/MoneyFlowModels.cs       |  358 +++
+ dotnet/Area11.Core/Models/MultiPhotoSaveModels.cs  |  190 ++
+ .../Area11.Core/Models/OperationIdentityModels.cs  |   25 +
+ dotnet/Area11.Core/Models/Part5Models.cs           |  109 +
+ dotnet/Area11.Core/Models/PaymentPlanModels.cs     |  117 +
+ .../Area11.Core/Models/PhysicalAuditLayoutRules.cs |   65 +
+ .../Models/PhysicalAuditLocationLabels.cs          |   53 +
+ dotnet/Area11.Core/Models/PhysicalAuditModels.cs   |  453 ++++
+ .../Area11.Core/Models/PhysicalAuditPart3Models.cs |   77 +
+ .../Area11.Core/Models/PhysicalAuditPart4Models.cs |  148 ++
+ dotnet/Area11.Core/Models/PlaceModels.cs           |  135 +
+ dotnet/Area11.Core/Models/Product.cs               |   46 +
+ dotnet/Area11.Core/Models/ProductHistoryModels.cs  |    6 +-
+ dotnet/Area11.Core/Models/ProductLocationModels.cs |  116 +
+ dotnet/Area11.Core/Models/ProvisionalModels.cs     |   23 +-
+ dotnet/Area11.Core/Models/PurchaseHistoryModels.cs |  205 ++
+ dotnet/Area11.Core/Models/PurchaseModels.cs        |   88 +-
+ dotnet/Area11.Core/Models/RepModels.cs             |  102 +
+ dotnet/Area11.Core/Models/ReturnModels.cs          |   86 +
+ .../Area11.Core/Models/ReturnPaymentPlanModels.cs  |   61 +
+ dotnet/Area11.Core/Models/SafeCashModels.cs        |  221 ++
+ dotnet/Area11.Core/Models/SaleExceptionModels.cs   |  147 +
+ dotnet/Area11.Core/Models/SaleHistoryModels.cs     |   34 +-
+ dotnet/Area11.Core/Models/SaleModels.cs            |   58 +-
+ .../Area11.Core/Models/ShiftHandoverAcceptance.cs  |   91 +
+ dotnet/Area11.Core/Models/ShiftLeaveRecord.cs      |  121 +
+ dotnet/Area11.Core/Models/ShiftModels.cs           |  191 +-
+ dotnet/Area11.Core/Models/StockModels.cs           |   11 +
+ dotnet/Area11.Core/Models/SupplierEditModels.cs    |   63 +
+ dotnet/Area11.Core/Models/SupplierLedgerModels.cs  |   89 +-
+ dotnet/Area11.Core/Models/SyncModels.cs            |   11 +-
+ .../Services/AccountPaymentPlanValidator.cs        |  263 ++
+ dotnet/Area11.Core/Services/AdvancePolicy.cs       |   79 +
+ .../Area11.Core/Services/AlertLocalStateStore.cs   |  171 ++
+ dotnet/Area11.Core/Services/AlertService.cs        |  910 +++++--
+ dotnet/Area11.Core/Services/AppLabelService.cs     |    4 +
+ dotnet/Area11.Core/Services/AuditHistoryService.cs |   20 +-
+ dotnet/Area11.Core/Services/AuthService.cs         |  173 ++
+ dotnet/Area11.Core/Services/BackupService.cs       |    5 +-
+ dotnet/Area11.Core/Services/BookCheckService.cs    |  231 +-
+ dotnet/Area11.Core/Services/CashShiftGuard.cs      |   54 +
+ dotnet/Area11.Core/Services/CloudTransport.cs      |    5 +
+ .../Area11.Core/Services/CustomerLedgerService.cs  |  421 ++-
+ .../Services/CustomerSettlementLedger.cs           |   10 +-
+ dotnet/Area11.Core/Services/DashboardLayouts.cs    |    9 +
+ dotnet/Area11.Core/Services/DashboardService.cs    |  127 +-
+ dotnet/Area11.Core/Services/DoctorPointsService.cs |  541 ++++
+ dotnet/Area11.Core/Services/DraftService.cs        |   15 +-
+ dotnet/Area11.Core/Services/EditConcurrency.cs     |   21 +-
+ dotnet/Area11.Core/Services/ExpenseService.cs      |  365 ++-
+ .../Services/ExternalDocumentService.cs            |    8 +-
+ dotnet/Area11.Core/Services/FocusGuardService.cs   |   15 +
+ dotnet/Area11.Core/Services/HoldCartService.cs     |   21 +-
+ dotnet/Area11.Core/Services/ImportService.cs       |  359 ++-
+ dotnet/Area11.Core/Services/InstallService.cs      |   14 +-
+ dotnet/Area11.Core/Services/LanService.cs          |   18 +
+ dotnet/Area11.Core/Services/LocationCloseGuard.cs  |  375 +++
+ .../Services/LocationManagementService.cs          |  200 ++
+ .../Area11.Core/Services/LocationStockService.cs   |  731 +++++
+ .../Services/LocationStockWorkbookService.cs       | 1220 +++++++++
+ dotnet/Area11.Core/Services/MoneyFlowService.cs    | 1131 ++++++++
+ dotnet/Area11.Core/Services/OnlineLedgerService.cs |  498 ++++
+ dotnet/Area11.Core/Services/OnlineReference.cs     |  180 ++
+ .../Area11.Core/Services/OnlineTransferService.cs  |  403 +++
+ .../Services/OperationIdentityService.cs           |  399 +++
+ dotnet/Area11.Core/Services/OwnerAccess.cs         |    4 +-
+ dotnet/Area11.Core/Services/PackagingPolicy.cs     |   22 +
+ dotnet/Area11.Core/Services/PartnerService.cs      |  552 +++-
+ .../Services/PaymentPlanValidationReport.cs        |   93 +
+ .../Area11.Core/Services/PaymentPlanValidator.cs   |  277 ++
+ .../Services/PermissionDocumentation.cs            |   82 +-
+ dotnet/Area11.Core/Services/PermissionService.cs   |   99 +-
+ dotnet/Area11.Core/Services/PhotoService.cs        |  298 ++-
+ .../Services/PhysicalAuditService.Layout.cs        |  341 +++
+ .../Services/PhysicalAuditService.Locations.cs     |  227 ++
+ .../Services/PhysicalAuditService.Part3.cs         |  495 ++++
+ .../Services/PhysicalAuditService.Part4.cs         |  705 +++++
+ .../Services/PhysicalAuditService.Part5.cs         |  140 +
+ .../Services/PhysicalAuditService.Read.cs          |  586 ++++
+ .../Services/PhysicalAuditService.Write.cs         |  926 +++++++
+ .../Area11.Core/Services/PhysicalAuditService.cs   |  140 +
+ dotnet/Area11.Core/Services/PlaceService.cs        |  218 ++
+ .../Services/ProductHistoryLiveState.cs            |   11 +-
+ .../Area11.Core/Services/ProductHistoryService.cs  |   10 +-
+ .../Services/ProductService.Locations.cs           |  545 ++++
+ dotnet/Area11.Core/Services/ProductService.cs      |  480 +++-
+ .../Services/ProvisionalReceiptService.cs          |   16 +-
+ .../Services/ProvisionalReturnService.cs           |  538 +++-
+ .../Area11.Core/Services/PurchaseHistoryService.cs |  300 +++
+ dotnet/Area11.Core/Services/PurchaseService.cs     |  916 ++++++-
+ dotnet/Area11.Core/Services/QuarantineService.cs   |   82 +-
+ dotnet/Area11.Core/Services/ReceiptService.cs      |   52 +-
+ dotnet/Area11.Core/Services/RepService.cs          |  462 ++++
+ dotnet/Area11.Core/Services/ReportService.cs       |   39 +-
+ .../Services/ReturnPaymentPlanValidator.cs         |  365 +++
+ .../Area11.Core/Services/ReturnReceiptService.cs   |   29 +-
+ dotnet/Area11.Core/Services/ReturnService.cs       |  968 ++++++-
+ dotnet/Area11.Core/Services/SafeCashService.cs     |  860 ++++++
+ .../Area11.Core/Services/SaleExceptionService.cs   | 1102 ++++++++
+ dotnet/Area11.Core/Services/SaleHistoryService.cs  |   21 +-
+ dotnet/Area11.Core/Services/SaleService.cs         |  901 +++++--
+ dotnet/Area11.Core/Services/SettingsService.cs     |  175 +-
+ dotnet/Area11.Core/Services/ShiftLeaveService.cs   |  255 ++
+ dotnet/Area11.Core/Services/ShiftService.cs        | 1325 ++++++++-
+ dotnet/Area11.Core/Services/StartupService.cs      |   16 +
+ dotnet/Area11.Core/Services/StockPolicy.cs         |   58 +
+ dotnet/Area11.Core/Services/StockService.cs        |   89 +-
+ dotnet/Area11.Core/Services/StockTakeService.cs    |   28 +-
+ .../Area11.Core/Services/SupplierLedgerService.cs  |  626 ++++-
+ dotnet/Area11.Core/Services/SyncService.cs         |   20 +
+ dotnet/Area11.Core/Services/TenderPolicy.cs        |   19 +
+ .../Area11.Core/Services/TimeCorrectionService.cs  |   36 +-
+ dotnet/Area11.Core/Services/WorkbookService.cs     |  113 +-
+ dotnet/Area11.Core/Utils/AppPaths.cs               |   58 +-
+ dotnet/Area11.Core/Utils/AppTheme.cs               |  278 ++
+ dotnet/Area11.Core/Utils/BindingWatch.cs           |    9 +-
+ dotnet/Area11.Core/Utils/BuildInfo.cs              |   72 +-
+ dotnet/Area11.Core/Utils/CrashLog.cs               |    4 +-
+ dotnet/Area11.Core/Utils/EmptyPage.cs              |   30 +
+ dotnet/Area11.Core/Utils/GuideReadingOrder.cs      |   41 +
+ dotnet/Area11.Core/Utils/LineMoneyDisplay.cs       |   81 +
+ dotnet/Area11.Core/Utils/LogService.cs             |    6 +-
+ dotnet/Area11.Core/Utils/PageGuard.cs              |    4 +-
+ dotnet/Area11.Core/Utils/QuantityStep.cs           |  109 +
+ dotnet/Area11.Core/Utils/RunTrail.cs               |    5 +-
+ dotnet/Area11.Core/Utils/ShopConfig.cs             |    7 +-
+ dotnet/Area11.Core/Utils/SingleInstanceGuard.cs    |    3 +
+ dotnet/Area11.Core/Utils/TestDataRuntime.cs        |  137 +
+ dotnet/Area11.Core/Utils/TimeSource.cs             |   12 +
+ dotnet/Area11.Desktop/App.xaml.cs                  |   87 +-
+ dotnet/Area11.Desktop/AppRestart.cs                |    8 +
+ dotnet/Area11.Desktop/AppServices.cs               |  148 +-
+ dotnet/Area11.Desktop/AppThemePainter.cs           |  123 +
+ dotnet/Area11.Desktop/Area11.Desktop.csproj        |    8 +
+ .../Converters/CardMarginConverter.cs              |   14 +
+ .../Area11.Desktop/Converters/StockLowConverter.cs |   19 +
+ .../Converters/ThemeSwatchConverter.cs             |   32 +
+ dotnet/Area11.Desktop/CrashReporter.cs             |    2 +-
+ dotnet/Area11.Desktop/ExternalDocumentDoor.cs      |   12 +-
+ dotnet/Area11.Desktop/GuidePreferenceContext.cs    |    2 +
+ dotnet/Area11.Desktop/PagePreviewDoor.cs           |   28 +
+ dotnet/Area11.Desktop/PrintPreviewDoor.cs          |    1 +
+ dotnet/Area11.Desktop/ProductDetailDoor.cs         |   35 +
+ dotnet/Area11.Desktop/Program.cs                   |   67 +-
+ dotnet/Area11.Desktop/PurchaseSuccessDoor.cs       |   39 +
+ dotnet/Area11.Desktop/Resources/Guide/guide.json   |  102 +-
+ dotnet/Area11.Desktop/Resources/Theme.xaml         |  197 +-
+ dotnet/Area11.Desktop/Resources/area11.ico         |  Bin 32038 -> 32038 bytes
+ dotnet/Area11.Desktop/TaskbarHider.cs              |    4 +
+ dotnet/Area11.Desktop/TestDataAutoStartStore.cs    |   25 +
+ dotnet/Area11.Desktop/TestDataFixture.cs           |   77 +
+ .../ViewModels/AccountPaymentChoice.cs             |   53 +
+ .../Area11.Desktop/ViewModels/AlertsViewModel.cs   |  364 ++-
+ dotnet/Area11.Desktop/ViewModels/AuditViewModel.cs |  196 +-
+ .../Area11.Desktop/ViewModels/BackupViewModel.cs   |   82 +
+ .../ViewModels/CatalogWindowViewModel.cs           |  407 +++
+ .../ViewModels/CustomersViewModel.cs               |  457 +++-
+ .../ViewModels/DashboardViewModel.cs               |  140 +-
+ .../Area11.Desktop/ViewModels/DoctorsViewModel.cs  |  446 +++-
+ .../Area11.Desktop/ViewModels/DraftsViewModel.cs   |   29 +-
+ .../Area11.Desktop/ViewModels/ExpensesViewModel.cs |   32 +-
+ .../ViewModels/ImportExportViewModel.cs            |  202 +-
+ .../ViewModels/LinePricingViewModel.cs             |  147 +-
+ .../ViewModels/LocationChoiceOption.cs             |   50 +
+ .../ViewModels/MoneyFlowViewModel.cs               |  358 +++
+ .../Area11.Desktop/ViewModels/PartnersViewModel.cs |   45 +-
+ .../ViewModels/PendingOnlineRefundRow.cs           |   76 +
+ .../ViewModels/PhotoGalleryViewModel.cs            |  106 +
+ .../ViewModels/PhysicalAuditAdjustmentViewModel.cs |  271 ++
+ .../ViewModels/PhysicalAuditBinStockViewModel.cs   |  544 ++++
+ .../PhysicalAuditCabinetEditorViewModel.cs         |  214 ++
+ .../PhysicalAuditLocationEditorViewModel.cs        |  265 ++
+ .../ViewModels/PhysicalAuditTransferViewModel.cs   |  279 ++
+ .../ViewModels/PhysicalAuditViewModel.Counting.cs  |  208 ++
+ .../ViewModels/PhysicalAuditViewModel.Names.cs     |  135 +
+ .../PhysicalAuditViewModel.Navigation.cs           |  433 +++
+ .../ViewModels/PhysicalAuditViewModel.cs           |  518 ++++
+ dotnet/Area11.Desktop/ViewModels/PosViewModel.cs   | 1850 ++++++++++++-
+ .../ViewModels/PrintPreviewViewModel.cs            |   73 +-
+ .../ViewModels/ProductDetailViewModel.cs           |  285 ++
+ .../ViewModels/ProductHistoryViewModel.cs          |    2 +-
+ .../ViewModels/ProductLocationLineViewModel.cs     |  173 ++
+ .../ViewModels/ProductsViewModel.Locations.cs      |  296 +++
+ .../Area11.Desktop/ViewModels/ProductsViewModel.cs |  391 ++-
+ .../ViewModels/ProvisionalViewModel.cs             |  256 +-
+ .../ViewModels/PurchaseCashConfirmation.cs         |   17 +
+ .../ViewModels/PurchaseHistoryViewModel.cs         |  357 +++
+ .../ViewModels/PurchaseLineDraftViewModel.cs       |  165 ++
+ .../ViewModels/PurchaseSuccessViewModel.cs         |  120 +
+ .../ViewModels/PurchasesViewModel.cs               | 1280 ++++++++-
+ .../Area11.Desktop/ViewModels/RecoveryViewModel.cs |   35 +-
+ .../ViewModels/RenameBinViewModel.cs               |  130 +
+ .../Area11.Desktop/ViewModels/ReorderViewModel.cs  |   17 +-
+ .../Area11.Desktop/ViewModels/ReportsViewModel.cs  |    2 +-
+ .../Area11.Desktop/ViewModels/ReturnsViewModel.cs  |  537 +++-
+ .../Area11.Desktop/ViewModels/SafeCashViewModel.cs |  607 +++++
+ .../ViewModels/SaleHistoryViewModel.cs             |  354 ++-
+ .../ViewModels/SaleSuccessViewModel.cs             |    2 +-
+ .../Area11.Desktop/ViewModels/SettingsViewModel.cs |  614 ++++-
+ dotnet/Area11.Desktop/ViewModels/ShellViewModel.cs |  279 +-
+ dotnet/Area11.Desktop/ViewModels/ShiftViewModel.cs |  166 +-
+ .../ViewModels/StockTakeViewModel.cs               |   89 +-
+ .../ViewModels/SuppliersViewModel.cs               |  876 +++++-
+ .../ViewModels/UnitWindowViewModel.cs              |   57 +-
+ .../Area11.Desktop/ViewModels/WalletsViewModel.cs  |  120 +
+ .../Area11.Desktop/Views/AccountPaymentView.xaml   |   13 +
+ .../Views/AccountPaymentView.xaml.cs               |    8 +
+ dotnet/Area11.Desktop/Views/AlertsView.xaml        |  220 +-
+ dotnet/Area11.Desktop/Views/AlertsView.xaml.cs     |   92 +-
+ .../Area11.Desktop/Views/ArrowFieldNavigation.cs   |  324 +++
+ dotnet/Area11.Desktop/Views/AuditView.xaml         |  293 +-
+ dotnet/Area11.Desktop/Views/AuditView.xaml.cs      |   16 +
+ dotnet/Area11.Desktop/Views/BackupView.xaml        |   16 +-
+ dotnet/Area11.Desktop/Views/CatalogWindow.xaml     |  185 +-
+ .../Views/CustomerLifetimeProfitView.xaml          |   35 +
+ .../Views/CustomerLifetimeProfitView.xaml.cs       |   12 +
+ dotnet/Area11.Desktop/Views/CustomersView.xaml     |  211 +-
+ dotnet/Area11.Desktop/Views/CustomersView.xaml.cs  |    2 +-
+ dotnet/Area11.Desktop/Views/DashboardView.xaml     |  495 +++-
+ dotnet/Area11.Desktop/Views/DashboardView.xaml.cs  |   10 +-
+ dotnet/Area11.Desktop/Views/DoctorsView.xaml       |  228 +-
+ dotnet/Area11.Desktop/Views/DoctorsView.xaml.cs    |   54 +-
+ dotnet/Area11.Desktop/Views/DrawerLeaveWindow.xaml |   61 +
+ .../Area11.Desktop/Views/DrawerLeaveWindow.xaml.cs |  230 ++
+ .../Views/ExpenseCategoriesWindow.xaml             |   19 +-
+ dotnet/Area11.Desktop/Views/ExpensesView.xaml      |   10 +-
+ .../Area11.Desktop/Views/ExternalPeriodWindow.xaml |   12 +-
+ .../Views/ExternalPeriodWindow.xaml.cs             |  177 +-
+ dotnet/Area11.Desktop/Views/GuideContext.cs        |    2 +-
+ .../Area11.Desktop/Views/GuideView.Preferences.cs  |    2 +-
+ dotnet/Area11.Desktop/Views/GuideView.xaml         |   47 +-
+ dotnet/Area11.Desktop/Views/GuideView.xaml.cs      |   80 +
+ .../Area11.Desktop/Views/HandoverAcceptWindow.xaml |   47 +
+ .../Views/HandoverAcceptWindow.xaml.cs             |  137 +
+ dotnet/Area11.Desktop/Views/HeaderSectionTabs.cs   |    8 +
+ dotnet/Area11.Desktop/Views/ImportExportView.xaml  |   90 +-
+ dotnet/Area11.Desktop/Views/LinePricingWindow.xaml |   18 +-
+ dotnet/Area11.Desktop/Views/LoginWindow.xaml       |    2 +
+ dotnet/Area11.Desktop/Views/LoginWindow.xaml.cs    |   46 +-
+ dotnet/Area11.Desktop/Views/MoneyFlowView.xaml     |  247 ++
+ dotnet/Area11.Desktop/Views/MoneyFlowView.xaml.cs  |   12 +
+ dotnet/Area11.Desktop/Views/PagePreviewWindow.xaml |   27 +
+ .../Area11.Desktop/Views/PagePreviewWindow.xaml.cs |   25 +
+ dotnet/Area11.Desktop/Views/PartnersView.xaml      |   32 +-
+ dotnet/Area11.Desktop/Views/PartnersView.xaml.cs   |    5 +-
+ dotnet/Area11.Desktop/Views/PersonCardView.xaml    |   97 +
+ dotnet/Area11.Desktop/Views/PersonCardView.xaml.cs |  159 ++
+ .../Area11.Desktop/Views/PhotoGalleryWindow.xaml   |    3 +
+ .../Views/PhysicalAuditAdjustmentWindow.xaml       |  100 +
+ .../Views/PhysicalAuditAdjustmentWindow.xaml.cs    |   27 +
+ .../Views/PhysicalAuditBinStockWindow.xaml         |  262 ++
+ .../Views/PhysicalAuditBinStockWindow.xaml.cs      |   57 +
+ .../Views/PhysicalAuditCabinetEditorWindow.xaml    |   61 +
+ .../Views/PhysicalAuditCabinetEditorWindow.xaml.cs |   55 +
+ .../Views/PhysicalAuditLocationEditorWindow.xaml   |  146 +
+ .../PhysicalAuditLocationEditorWindow.xaml.cs      |   55 +
+ .../Views/PhysicalAuditTransferWindow.xaml         |  138 +
+ .../Views/PhysicalAuditTransferWindow.xaml.cs      |   27 +
+ dotnet/Area11.Desktop/Views/PhysicalAuditView.xaml |  366 +++
+ .../Area11.Desktop/Views/PhysicalAuditView.xaml.cs |  316 +++
+ dotnet/Area11.Desktop/Views/PosView.xaml           |  571 +++-
+ dotnet/Area11.Desktop/Views/PosView.xaml.cs        |  306 ++-
+ .../Area11.Desktop/Views/PrintPreviewWindow.xaml   |   10 +-
+ .../Area11.Desktop/Views/ProductDetailWindow.xaml  |  182 ++
+ .../Views/ProductDetailWindow.xaml.cs              |   24 +
+ .../Area11.Desktop/Views/ProductEditorWindow.xaml  |  196 +-
+ .../Views/ProductEditorWindow.xaml.cs              |    2 +-
+ dotnet/Area11.Desktop/Views/ProductsView.xaml      |  163 +-
+ dotnet/Area11.Desktop/Views/ProductsView.xaml.cs   |   72 +-
+ dotnet/Area11.Desktop/Views/ProvisionalView.xaml   |   31 +-
+ .../Area11.Desktop/Views/PurchaseHistoryView.xaml  |  232 ++
+ .../Views/PurchaseHistoryView.xaml.cs              |   25 +
+ .../Views/PurchaseSuccessWindow.xaml               |   81 +
+ .../Views/PurchaseSuccessWindow.xaml.cs            |   15 +
+ dotnet/Area11.Desktop/Views/PurchasesView.xaml     |  351 ++-
+ dotnet/Area11.Desktop/Views/RecoveryView.xaml      |   10 +-
+ dotnet/Area11.Desktop/Views/RenameBinWindow.xaml   |   63 +
+ .../Area11.Desktop/Views/RenameBinWindow.xaml.cs   |   55 +
+ dotnet/Area11.Desktop/Views/ReturnsView.xaml       |  147 +-
+ dotnet/Area11.Desktop/Views/SafeCashView.xaml      |  294 ++
+ dotnet/Area11.Desktop/Views/SafeCashView.xaml.cs   |   12 +
+ dotnet/Area11.Desktop/Views/SaleHistoryView.xaml   |  188 +-
+ dotnet/Area11.Desktop/Views/SaleSuccessWindow.xaml |    2 +-
+ dotnet/Area11.Desktop/Views/SettingsView.xaml      |  187 +-
+ dotnet/Area11.Desktop/Views/ShellWindow.xaml       |  144 +-
+ dotnet/Area11.Desktop/Views/ShellWindow.xaml.cs    |  108 +-
+ dotnet/Area11.Desktop/Views/ShiftView.xaml         |   30 +-
+ dotnet/Area11.Desktop/Views/StockTakeView.xaml     |   12 +-
+ dotnet/Area11.Desktop/Views/SuppliersView.xaml     |  372 ++-
+ dotnet/Area11.Desktop/Views/SuppliersView.xaml.cs  |    4 +-
+ dotnet/Area11.Desktop/Views/UnitWindow.xaml        |    5 +
+ dotnet/Area11.Desktop/Views/WalletsWindow.xaml     |   56 +
+ dotnet/Area11.Desktop/Views/WalletsWindow.xaml.cs  |   18 +
+ dotnet/Area11.Desktop/Views/WriteOffView.xaml      |    2 +-
+ dotnet/Area11.Desktop/WhatsAppFlow.cs              |   54 +-
+ .../Area11.Desktop/WindowsBackupPasswordStore.cs   |    7 +-
+ .../Area11.Desktop/WindowsExternalDocumentDoor.cs  |   30 +-
+ .../AccountPaymentPlanValidatorTests.cs            |   93 +
+ dotnet/Area11.Tests/AccountWalletPostingTests.cs   |   55 +
+ .../Area11.Tests/AlertIdentityLocalStateTests.cs   |  227 ++
+ dotnet/Area11.Tests/AlertKindTests.cs              |  439 ++-
+ dotnet/Area11.Tests/AlertTests.cs                  |   95 +-
+ dotnet/Area11.Tests/AppLabelTests.cs               |    4 +-
+ dotnet/Area11.Tests/AppThemeTests.cs               |  356 +++
+ dotnet/Area11.Tests/AuditViewerTests.cs            |    3 +
+ dotnet/Area11.Tests/AutomaticDraftPostingTests.cs  |   57 +-
+ dotnet/Area11.Tests/BookCheckTests.cs              |   30 +-
+ dotnet/Area11.Tests/BulkAndAuditAccessTests.cs     |   17 +
+ dotnet/Area11.Tests/BulkPrintTests.cs              |   13 +
+ dotnet/Area11.Tests/CompanySheetPointBTests.cs     |  316 +++
+ dotnet/Area11.Tests/CounterGridMarginTests.cs      |   44 +
+ .../Area11.Tests/CounterPostingIntegrityTests.cs   |   41 +-
+ dotnet/Area11.Tests/CounterSearchMarkerTests.cs    |   77 +
+ dotnet/Area11.Tests/CustomFieldTests.cs            |   12 +-
+ dotnet/Area11.Tests/CustomerCreateTests.cs         |   33 +
+ dotnet/Area11.Tests/CustomerCurrentAccessTests.cs  |   58 +-
+ dotnet/Area11.Tests/CustomerEditTests.cs           |   87 +-
+ dotnet/Area11.Tests/CustomerLedgerTests.cs         |  111 +-
+ dotnet/Area11.Tests/CustomerPlacePointDTests.cs    |  334 +++
+ dotnet/Area11.Tests/DashboardLayoutTests.cs        |   38 +
+ dotnet/Area11.Tests/DashboardTests.cs              |  126 +-
+ dotnet/Area11.Tests/DirectWindowsPrintTests.cs     |    8 +-
+ dotnet/Area11.Tests/DoctorPointsTests.cs           |  300 +++
+ dotnet/Area11.Tests/DocumentFieldTests.cs          |    2 +
+ dotnet/Area11.Tests/DraftEditConcurrencyTests.cs   |   11 +-
+ dotnet/Area11.Tests/DraftHeldCurrentAccessTests.cs |    4 +-
+ dotnet/Area11.Tests/DraftRecoveryFaultTests.cs     |    5 +-
+ dotnet/Area11.Tests/DraftTests.cs                  |  109 +
+ dotnet/Area11.Tests/EncryptedBackupTests.cs        |  137 +
+ dotnet/Area11.Tests/ExpenseTests.cs                |   68 +-
+ dotnet/Area11.Tests/ExpenseVisibilityTests.cs      |    2 +-
+ dotnet/Area11.Tests/ExpirySnoozeTests.cs           |  222 ++
+ dotnet/Area11.Tests/ExpiryTests.cs                 |    5 +
+ dotnet/Area11.Tests/ExternalDocumentTests.cs       |   45 +-
+ dotnet/Area11.Tests/ExternalPeriodTests.cs         |   78 +
+ dotnet/Area11.Tests/ExtraDiscountTests.cs          |   19 +-
+ dotnet/Area11.Tests/FinancialVisibilityTests.cs    |    2 +
+ dotnet/Area11.Tests/FullscreenSaveOutcomeTests.cs  |   72 +
+ dotnet/Area11.Tests/GuideReadingOrderTests.cs      |   78 +
+ dotnet/Area11.Tests/HoldCartDoctorTests.cs         |  198 ++
+ dotnet/Area11.Tests/ImportTests.cs                 |  116 +
+ dotnet/Area11.Tests/InstallTests.cs                |    6 +-
+ dotnet/Area11.Tests/LedgerOutcomeFaultTests.cs     |   68 +-
+ dotnet/Area11.Tests/LedgerPostingIntegrityTests.cs |  102 +-
+ dotnet/Area11.Tests/LedgerReadBoundaryTests.cs     |    2 +-
+ dotnet/Area11.Tests/LifecycleCloseTests.cs         |  446 ++++
+ dotnet/Area11.Tests/LoyaltyTests.cs                |   80 +-
+ dotnet/Area11.Tests/MigrationTests.cs              |  176 +-
+ dotnet/Area11.Tests/MoneyFlowTests.cs              |  394 +++
+ .../Area11.Tests/MultiPhotoAndEditPointGTests.cs   |  417 +++
+ dotnet/Area11.Tests/NegativeStockPolicyTests.cs    |    6 +-
+ dotnet/Area11.Tests/OneNewButtonTests.cs           |   45 +
+ dotnet/Area11.Tests/OnlineLedgerTests.cs           |  530 ++++
+ dotnet/Area11.Tests/OnlineMoneyFoundationTests.cs  |  481 ++++
+ dotnet/Area11.Tests/OnlineReferenceTests.cs        |  221 ++
+ dotnet/Area11.Tests/OnlineRefundTests.cs           |  449 ++++
+ dotnet/Area11.Tests/OnlineTransferTests.cs         |  397 +++
+ .../OperationIdentityCashRoutesTests.cs            |  503 ++++
+ dotnet/Area11.Tests/OperationIdentityTests.cs      |  307 +++
+ dotnet/Area11.Tests/OwnerCustomerKhataTests.cs     |  223 ++
+ dotnet/Area11.Tests/PackagingUnitsTests.cs         |   14 +-
+ dotnet/Area11.Tests/Part5AdvanceAndExpenseTests.cs |  372 +++
+ dotnet/Area11.Tests/Part5MigrationTests.cs         |  167 ++
+ dotnet/Area11.Tests/Part5StockLocationTests.cs     |  234 ++
+ dotnet/Area11.Tests/Part6BackupRestoreTests.cs     |  216 ++
+ dotnet/Area11.Tests/Part6LocationWorkbookTests.cs  |  577 ++++
+ dotnet/Area11.Tests/Part6PerformanceTests.cs       |  138 +
+ dotnet/Area11.Tests/PartnerTests.cs                |   50 +-
+ dotnet/Area11.Tests/PaymentIntegrationTests.cs     |  127 +
+ dotnet/Area11.Tests/PaymentPlanValidatorTests.cs   |  299 +++
+ dotnet/Area11.Tests/PhotoCurrentAccessTests.cs     |    2 +-
+ dotnet/Area11.Tests/PhotoFileFaultTests.cs         |    6 +-
+ dotnet/Area11.Tests/PhotoIntegrityTests.cs         |  341 +++
+ dotnet/Area11.Tests/PhotoTests.cs                  |   14 +-
+ .../Area11.Tests/PhysicalAuditLayoutPopupTests.cs  |  222 ++
+ .../PhysicalAuditLocationPart1MigrationTests.cs    |  201 ++
+ .../PhysicalAuditLocationPart1Tests.cs             |  173 ++
+ dotnet/Area11.Tests/PhysicalAuditPart3Tests.cs     |  185 ++
+ dotnet/Area11.Tests/PhysicalAuditPart4Tests.cs     |  315 +++
+ dotnet/Area11.Tests/PhysicalAuditTests.cs          |  205 ++
+ dotnet/Area11.Tests/PosOriginalPriceTests.cs       |   82 +
+ .../Area11.Tests/ProductHistoryLiveStateTests.cs   |    2 +
+ dotnet/Area11.Tests/ProductHistoryTests.cs         |    2 +
+ dotnet/Area11.Tests/ProductLocationPart2Tests.cs   |  423 +++
+ .../Area11.Tests/ProvisionalCurrentAccessTests.cs  |    4 +-
+ .../Area11.Tests/ProvisionalPostingFaultTests.cs   |   73 +-
+ .../Area11.Tests/ProvisionalReconciliationTests.cs |   30 +-
+ dotnet/Area11.Tests/ProvisionalTests.cs            |  272 +-
+ .../Area11.Tests/PurchaseAndCountIdentityTests.cs  |  126 +
+ dotnet/Area11.Tests/PurchaseBillDetailsTests.cs    |  357 +++
+ dotnet/Area11.Tests/PurchaseCashReviewTests.cs     |  240 ++
+ dotnet/Area11.Tests/PurchaseCreditLimitTests.cs    |  214 ++
+ dotnet/Area11.Tests/PurchaseHistoryTests.cs        |  379 +++
+ dotnet/Area11.Tests/PurchasePreparationTests.cs    |   10 +-
+ dotnet/Area11.Tests/PurchaseReadVisibilityTests.cs |   14 +-
+ dotnet/Area11.Tests/PurchaseTests.cs               |  244 +-
+ dotnet/Area11.Tests/PurchaseWalletTests.cs         |  135 +
+ dotnet/Area11.Tests/QuantityStepTests.cs           |  247 ++
+ dotnet/Area11.Tests/QuietSettingsTests.cs          |   16 +
+ .../Area11.Tests/RecordWriteCurrentAccessTests.cs  |    9 +-
+ dotnet/Area11.Tests/RecoveryReportAccessTests.cs   |   19 +-
+ dotnet/Area11.Tests/RecoveryTests.cs               |   48 +-
+ dotnet/Area11.Tests/RepTests.cs                    |  140 +
+ dotnet/Area11.Tests/ReportTests.cs                 |    9 +-
+ .../ReturnPaymentPlanValidatorTests.cs             |  201 ++
+ dotnet/Area11.Tests/ReturnSplitIntegrationTests.cs |  341 +++
+ dotnet/Area11.Tests/ReturnSplitPermissionTests.cs  |  254 ++
+ dotnet/Area11.Tests/ReturnTests.cs                 |   33 +-
+ dotnet/Area11.Tests/RomanVAlertTests.cs            |   57 +
+ dotnet/Area11.Tests/SafeCashTests.cs               |  276 ++
+ dotnet/Area11.Tests/SaleCompletionTests.cs         |   33 +-
+ dotnet/Area11.Tests/SaleExceptionTests.cs          |  673 +++++
+ dotnet/Area11.Tests/SaleHistoryTests.cs            |    2 +-
+ dotnet/Area11.Tests/SaleIdentityTests.cs           |  225 ++
+ dotnet/Area11.Tests/SettingsTests.cs               |   60 +-
+ dotnet/Area11.Tests/ShelfPriceSaveTests.cs         |  149 ++
+ dotnet/Area11.Tests/ShiftAuditFocusTests.cs        |   73 +
+ dotnet/Area11.Tests/ShiftCurrentAccessTests.cs     |   40 +-
+ dotnet/Area11.Tests/ShiftDiscrepancyTests.cs       |   17 +-
+ dotnet/Area11.Tests/ShiftHandoverTests.cs          |  535 +++-
+ dotnet/Area11.Tests/ShiftLeaveTests.cs             |  498 ++++
+ dotnet/Area11.Tests/ShiftOnlineReconcileTests.cs   |  510 ++++
+ dotnet/Area11.Tests/ShiftSummaryTests.cs           |   13 +-
+ dotnet/Area11.Tests/ShiftTests.cs                  |   54 +-
+ dotnet/Area11.Tests/SingleInstanceTests.cs         |    7 +-
+ dotnet/Area11.Tests/SnapshotReadBoundaryTests.cs   |    6 +-
+ dotnet/Area11.Tests/SplitPaymentTests.cs           |  250 +-
+ .../StandaloneSupplierPaymentSplitTests.cs         |  268 ++
+ dotnet/Area11.Tests/StockBoxViewTests.cs           |  134 +
+ dotnet/Area11.Tests/StockMismatchAlertTests.cs     |  167 ++
+ dotnet/Area11.Tests/StockPostingIntegrityTests.cs  |   67 +-
+ .../Area11.Tests/SupplierAccountingAccessTests.cs  |   81 +-
+ dotnet/Area11.Tests/SupplierCityPointFTests.cs     |  110 +
+ dotnet/Area11.Tests/SupplierCutoffTests.cs         |  128 +-
+ dotnet/Area11.Tests/SupplierEditPointETests.cs     |  225 ++
+ dotnet/Area11.Tests/SupplierLedgerTests.cs         |   61 +-
+ dotnet/Area11.Tests/SupplierLinkTests.cs           |    2 +-
+ dotnet/Area11.Tests/SupplierReturnSplitTests.cs    |  224 ++
+ dotnet/Area11.Tests/TaxStatementTests.cs           |   16 +-
+ dotnet/Area11.Tests/TestData.cs                    |  145 +-
+ dotnet/Area11.Tests/TestDataRuntimeTests.cs        |   79 +
+ dotnet/Area11.Tests/TransactionPermissionTests.cs  |    2 +
+ dotnet/Area11.Tests/WorkbookTests.cs               |  200 +-
+ dotnet/Directory.Build.props                       |    6 +-
+ mockups/money-flow-preview.html                    |   70 +
+ test-total.txt                                     |    1 +
+ tools/MAKE-INSTALLER.cmd                           |   42 +-
+ tools/MAKE-SETUP.cmd                               |   18 +-
+ tools/RUN-TESTS.cmd                                |   29 +-
+ tools/SEND-REPORT.cmd                              |    8 +-
+ tools/TEST-DATA/New-Test-Data.ps1                  |   69 +
+ tools/WindowsPrintSmoke/AccountWalletSmoke.cs      |   58 +
+ .../WindowsPrintSmoke/ArrowFieldNavigationSmoke.cs |  130 +
+ tools/WindowsPrintSmoke/AuditLayoutSmoke.cs        |   60 +
+ tools/WindowsPrintSmoke/DashboardLayoutSmoke.cs    |   86 +
+ tools/WindowsPrintSmoke/PhysicalAuditSmoke.cs      |  394 +++
+ tools/WindowsPrintSmoke/PosGridSmoke.cs            |   53 +
+ .../WindowsPrintSmoke/ProductLocationLineSmoke.cs  |  110 +
+ tools/WindowsPrintSmoke/Program.cs                 |   38 +-
+ tools/WindowsPrintSmoke/TestDataIsolationSmoke.cs  |  104 +
+ tools/build_rules_matrix.py                        |    6 +-
+ tools/check_counter_autoprint_source_negative.py   |    6 +-
+ tools/check_counter_posting_source_negative.py     |    4 +-
+ .../check_direct_windows_print_source_negative.py  |   19 +-
+ tools/check_pdf_export_source_negative.py          |   25 +-
+ .../check_product_history_live_source_negative.py  |    7 +-
+ tools/check_repo.py                                | 2802 +++++++++++++++++++-
+ tools/check_windows_v1201_source_negative.py       |    6 +-
+ tools/install/Area11.iss                           |   64 +-
+ tools/install/install.ps1                          |   86 +-
+ tools/install/uninstall.ps1                        |   44 +-
+ tools/make_checklist.py                            |   20 +-
+ tools/make_icon.py                                 |    2 +-
+ ...manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl |  Bin 0 -> 701771 bytes
+ 641 files changed, 91911 insertions(+), 3465 deletions(-)
+
+
+COMMITS (oldest first):
+b97cbf3e feat: حصہ ۳ مستقل دوبارہ کوشش کی مشترک بنیاد — operation_identity،tx A/B،نامعلوم انجام کی مالک تصدیق (v0.168.0 Delphinium)
+be691b03 fix: حصہ ۳ دو compiler خطائیں — operationId pattern variable کا ٹکراؤ اور CategoryTagIds List/int[] ناہمواری
+69ae2a9f docs: حصہ ۳ رپورٹ — حتمی وینڈوز رن۴۶۵۶۷۳۲۳۱۶۶، نقلیں،HANDOFF/PROGRESSہم آہنگ
+79109ef2 tools: اس راؤنڈ کی delivery برانچ کو اجازتی فہرست میں شامل — START-AREA11.bat کا WORK_BRANCH اور CI کے push triggers
+0fd01062 حصہ ۴ — حصہ ۴ (cash routes): واپسی/وصولی/سپلائر ادائیگی/خرچ/مال نکلنا پر مستقل شناخت؛ نسخہ ۰٫۱۶۹٫۰ Heliotrope
+570c93a8 حصہ ۴ — اصل ونڈوز CI ثبوت: رن 46631066984 اور 46631077159 دونوں success؛دستاویزات سنک
+ba068bdb docs: مکمل فزیکل ٹیسٹ گائیڈ — تین حصے ایک HTML فائل (ٹک + فیصد بار)
+a67fd0ed guide: favicon (inline SVG) + smooth scroll — self-contained رہے
+bb38aaa3 گائیڈ اضافہ — فیصلے ۶+۷: نچلا «پچھلا/اگلا» (DFS ترتیب) اور breadcrumb راست کلک مینو؛ نسخہ ۰٫۱۷۰٫۰ Gardenia
+6961464a دستاویزات سنک — گائیڈ v0.170.0 کی ونڈوز CI رن 46676105222 کامیاب (conclusion success)
+f0f8a369 v0.171.0 (Poppy) — حصہ ۵: کارٹ مقدار ترمیم + منگڈ یونٹ قدم (PT-131 / D-125)
+575b7d33 v0.171.0 fix — inherited whole-only step repairs to next whole (CI red)
+2271b71b v0.171.0 fix 2 — WithinStock refuses negative demand; test pins add sortOrder
+22ab1bf7 docs — حصہ ۵ / v0.171.0: CI 46683906821 سبز (4368/4368، SKIP 0) درج کیا؛ «متوقع» ہٹا کر «ثابت» کیا
+ee192179 v0.172.0 (Marigold) — حصہ ۶: پوری ایپ تھیم، مالک کے انتخاب سے (PT-132 / D-126)
+23175bd9 v0.172.0 fix — split white-on-hover from emphasis-on-soft (CI red on 2 tests)
+3cce4084 v0.172.0 docs sync — CI 46692235527 green (4381/4381, SKIP 0)
+644b6fc2 v0.172.0 fix — مالک کا حکم (2026-12-01): Poppy ہی رہائی کا رنگ اور ڈیفالٹ
+6afb578e docs sync — CI 46694795608 green (4381/4381, SKIP 0) for the Poppy-default ruling build
+d51d1772 docs — حصہ ۶ current status (CI 46694795608 green, Poppy ruling, decision #4 ⏳)
+166afd2f v0.173.0 (Lantana) — حصہ ۷: الگ Full screen ٹک، یکساں person card، خرید سپلائر ترتیب، POS تلاش clear (×)، ہلکی button press reaction؛ کاروباری تاریخ = مقامی آج (PT-133 / D-127)
+51632dff v0.173.0 fix — PersonCardView: drop dangling mc:Ignorable prefix (CI 46709419301 red: 'd' prefix not defined)
+0364955e v0.173.0 fix — PersonCardView: drop duplicate Style attribute on the four collapsible lines (CI 46709879941 red: Style already set)
+cba0bb17 v0.173.0 fix — PersonCardView: rename DP Name → DisplayName (MC3079: Name binds to FrameworkElement.Name, literal-only) — CI run 46710354415 red
+cdace3fb docs sync — CI 46711014159 green (Release build + synthetic tests ✓)؛ لوگوں کا EOF حکم؛ متوقع کل 4383 برقرار؛ physical acceptance open
+afbb2456 docs — مالک کے تین فیصلے (2026-12-01) درج: check_repo ایڈیٹ باقی (اجازت)؛ حصہ ۷ قبولیت پہلے (چیک لسٹ)؛ حصہ ۹ سے پہلے کھلی حدود فہرست؛ حصہ ۹ شروع نہیں
+a195baf6 v0.174.0 (Hibiscus) — حصہ ۹ (پہلا حصہ): عین صفحہ وار پیش نظارہ — وہی FlowDocument جو Windows ڈرائیور کو جاتا ہے؛ preview IS printable document؛ Pages/صفحہ وار بٹن؛ ISOA4 حوالہ؛ Thermal stale-copy بگ بھی درست (بینک میں scaled change: fresh print)؛ WindowsPrintSmoke: طویل اردو/مخلوط/مجموعے +120 قطار + bold total؛ مالی حدود برقرار
+413f5516 v0.174.0 (Hibiscus) — version sweep + تازه دستاویزات + WindowsPrintSmoke fix (page count >=2؛ اسموک میں failed check درست) — حصہ ۹ مکمل نہیں، CI جاری
+f0d6e0ea docs sync — CI 46768614525 سبز (0.174.0 Hibiscus: Release build + synthetic tests + 16-check smoke)؛ سابق سرخ رن 46767444420 کا سبب (smoke page-count assertion) درج؛ حصہ ۹ مکمل نہیں
+3074afc9 حصہ ۹ دوسرا حصہ — (الف) WhatsApp/بیرونی PDF Windows A4 print-to-PDF راستے سے (Courier صرف اندرونی)، (ب) دونوں رازداری حدود (مدل-سطح ProfitKnown + جامع LogService/BindingWatch/Program redaction)، (ج) سب ۱۱ Windows A4 راستے preview-first — PT-135 / D-129 (rubric: contracts 156/156; grammar 539 files clean; CI pending)
+6d2a1c5d docs sync — حصہ ۹ دوسرا حصہ: Windows CI 46793372823 سبز درج (3074afc)؛ ہاتھوف/فیصلے/PROGRESS/VERSIONS/حدود فہرست اپ ڈیٹ
+4862043f POS: item discount dialog types switch mode; cart shows per-line original/discount/final
+17bbe956 docs: پوائنٹس ۴ و ۵ (PT-136 / D-130) — رپورٹ + حالت/فیصلے/ہینڈ آف/ایجنٹس اپ ڈیٹ (check_repo 156/156)
+26c3081c POS: three owner-selectable search layouts (side/dropdown/fullscreen) behind pos.searchLayout
+ec41f72e docs: تین POS سرچ لے آؤٹ (PT-137 / D-131) — رپورٹ + حالت/فیصلے/ہینڈ آف/ایجنٹس اپ ڈیٹ (check_repo 157/157؛ CI 46805982782 سبز)
+bdba32dd docs: PT-137 (D-131) — POS تین سرچ لے آؤٹ، ڈیزائن ریویو + mockups (untracked بقایا commit)
+e17b5538 حصہ ۱۰ (پہلا انکریمنٹ): تصویر بائٹس گیٹ + مالک-صرف read-only فولڈر آڈٹ + ۱۷ ٹیسٹ
+f264cf2d حصہ ۱۰ فِکس: PhotoIntegrityTests کنسٹرکٹر کا نام کلاس سے ملایا (CI CS1520) + ReadExactly (CA2022) + unused variable
+dba4c0ef حصہ ۱۰: دو fault-path ٹیسٹ — مقفل source فائل اور فولڈر کی جگہ فائل (CRASH نہیں، محفوظ انکار)
+cf014779 حصہ ۱۰: فولڈر-کیسٹیسٹ کو حقیقی پس منظر میں ڈھالا (ctor خود فائل بناتا ہے)
+0b67b4d2 docs: حصہ ۱۰ — مالک کی عملی قبولیت چیک لسٹ (اصل PC)
+760789bb حصہ ۱۰: startup resilience + Backup اسکرین پر مالک-صرف «Photo folder audit» کارڈ
+b5ac9b91 پوائنٹ ۱: انتباہ کی سلیکشن — شدت بائیں پتلی پٹی، سلیکشن ہلکا پس منظر + بائیں موٹی کناری + دائیں ٹک والا گول نشان
+02339e8e پوائنٹ ۲: انتباہ کے چار فلٹر ڈبے، ڈبل کلک/رائٹ کلک سے کھولنا، اجازت نہ ہونے پر سادہ پیغام، اسٹاک پر «اسی دوا» نمایاں اور «واپس انتباہ پر» بٹن
+862507af پوائنٹ ۲ — ٹیسٹ کی درستی: «GoNegative» اس فائل میں موجود نہیں، TestData.AddProduct(batchQty: −3) استعمال کیا
+24e4d1ef اہم مرمت: سائن اِن پر کریش — POS ڈراپ ڈاؤن پر Height="50%" (WPF عنصر پر فیصد قبول نہیں کرتا)
+3f283968 CI: 50% کریش مرمت (24e4d1e) کا مکمل Windows رن دوبارہ چلانے کے لیے خالی commit
+159d3ff1 پوائنٹ ۲ — تین اصلاحیں: اکٹھی لائن کی ساری دوائیں، مینو میں صرف «ختم کریں»، بلیک باکس کے اوپر تاریخ کی حد
+37f6792d پوائنٹ ۲ اصلاحیں — دونوں نئے ٹیسٹ ٹھیک: بیچ گنتی ۳→۴، بلیک باکس ٹیسٹ اپنی IDs دیکھے (seed شدہ سطروں کی گنتی نہیں)
+233f3700 docs: پوائنٹ ۲ کی تین اصلاحیں (PT-138 / D-132) — رپورٹ + ہینڈ آف/ایجنٹس/فیصلے اپ ڈیٹ (CI 46958511185 سبز، 4422/4422، check_repo 159/159)
+63d5eec6 docs: D-132 کو رجسٹر کے سرے پر رکھا اور تازہ ترین فیصلے کا اشارہ اسی پر کیا
+cdce23f3 Part A: edited rate must not move the cart's Original price
+23031711 Docs: record green CI run 46964274656 for Part A
+c35f2622 B1/B2: big Add supplier on the suppliers page, big New customer at the khata
+42c3c51a Docs: record green CI 47014631104 for B1/B2
+dc8a9d62 B3: several reps of one company, each with his own day and week
+50a2e869 B3 fix: a created rep must write its audit line
+9f23fcf8 Docs: record B3 CI (47016724573 red -> 47017613381 green)
+a81a90e2 P3: the counter bill gets a durable identity
+37670c01 P3: fix the two real defects CI found in the bill identity
+dd8630e4 P3: say what a conflict is, and never leave a bill "in flight"
+af8154b0 P3: reopen writes the new content, and the facts stop guessing
+3e238f9a Docs: record the green CI for the bill identity (47023177629, 4440/4440)
+8b686904 P-A: "Save this price permanently?" on the counter item dialog
+01244a33 P-A tests: count the audit rows without an unbound @id
+6cd509f2 Docs: record the green CI for the shelf-price tick (47033905982, 4447/4447)
+1dffa4b0 Point H: statement dates have three sentences, three defaults, one stale-box fix
+908b45f0 Point H build fix: DatePicker needs System.Windows.Controls
+cf8dce39 Point H docs: Urdu report, D-138, handoff and agents
+43ed4e72 Point C: one New door at the far edge, Refresh beside it, second door only when empty
+185adbf4 Point C docs: Urdu report, D-139, handoff and agents
+9728459e Point D: a customer gets a place from a list, a warned limit, three photos and a note
+a2dec564 Point D build fix: the Customer model must carry PlaceId, and both queries must fill it
+fb715f85 Point D docs: Urdu report, D-140, handoff and agents
+d8d37cbc Point E: a supplier gets a city, a limit, a note - and an Edit door that never existed
+5e4c6a1c Point E fix: a duplicate supplier name is warned about, never a constraint
+9d1c85fe Point E test fix: two rows sharing a name is exactly when the warning IS right
+c341eacd Point E docs: Urdu report, D-141, handoff and agents
+a2ad2df8 Point F: the supplier city list is filled, shared by both pages, and reused by name
+38a4e36b Point F fix: starter cities are seed data, so a new shop still has nothing to send
+e41e4ada Point F docs: Urdu report, D-142, handoff and agents
+87780b63 Point F report: fix the mistyped Sargodha
+8ed7d846 Point G: several pictures per pick, and every field on the three cards correctable
+5b088aba Point G fix: the real grammar caught what my grep could not
+4232063a Point G: the new-customer dropdown starts on an honest 'no place' line
+d2b48bac Point G docs: Urdu report, D-143, handoff and agents
+821b33b0 Point B: a company's own reps and doctors inside its catalog tab
+7037efc7 Point B fix: the doctor's selection field was declared as a rep
+a47e10cd Point B fix 2: the doctor picker's field was a sheet row
+6d582227 Point B fix 3: the same-day fact is true both ways round
+6ed8f93c Point B docs: Urdu report, D-144, handoff and agents
+8daedc7e Roman points 1-2: Urdu analysis of galla handover and close/sign-out, D-145, 12 questions
+288d8df0 Roman 1-2 appendix: all 18 questions in one place, one-shot answer slip
+e6a94e29 Roman point 1: the drawer is shown, then proved, then accepted or refused - and both are kept
+3237cddd Roman point 1: finish the four handover calls the Windows build found, and gate the whole tree
+44aaafe9 Roman point 1: the proof writes nothing, and a refusal's two rows cannot disagree
+87e9d9d8 Roman point 1: the drawer's attempt lock belongs to its own shop, not to a bare name
+9420c74c Roman point 1: the lock test leaked its own lock into the next class - clear every name it can lock
+e4e5ec6d Roman point 1: the exact refusal comes before the read that answers with a generic one
+c458a66d Roman point 1: a locked door is not a question - ask the door's lock before the password
+462789cc Roman point 1: the report now carries the real CI result - run 47229233385, 4523 passed, 0 failed
+b65c63e8 Test runner: say out loud which verdict counts, and gate the rule that refuses a short run
+a4f60f78 Docs: the honest account of 4507 -> 4523 and the gate count, plus the drawer-left-open proposal
+d1eef329 Docs: the eight "A" answers turned into an implementation spec - no code yet
+68d187c1 Docs: three risks found in the source before any code, each with its fix
+bf75c84e Core: the leave record, its table, the takeover, and the role-aware alert
+8a6b52ef Doors: the warning on all three exits, the takeover on the Shift page, the counter's answer
+d57b0f1c Tests and gate: fourteen facts, five probes that were really seen to fail
+f91f3f98 Docs: report for the owner and D-149 - what was built, what was seen, what is left
+be9984c5 Build fix: the leave service could not see the private ReadOpen
+0a2fb67b Build fix 2: the leave window was missing the WPF controls namespace
+9e4745fb Test fix: the seeded owner is "admin", and the suite says so
+9db7eab2 Docs: CI run 47464129913 is green - 4537/4537 - with the three failed runs recorded
+0505467d Docs: D-150 - ending an alert follows a granted permission, not a rank
+251ca2ab Alerts: ending one follows a granted permission, not a rank (D-150)
+681a947d Test fix: build the minus-stock alert the way the suite already builds it
+7adbfd1f Docs: D-150 closed with the owner's answer and the green run
+5bcc8f0c Refusals leave a line - and never a dismissal (needed by the owner's three PC checks)
+e117221b Docs: the owner's three PC checks, step by step, with the audit column names
+0cd8dc7e Docs: Roman chain II-IX analysed against the code - planning only, no code
+0e9c618f Docs: owner's Roman chain prompt, with his own "think for yourself" section
+848aa6d7 Docs: full planning for the Roman chain, with the twelve questions
+f384e193 Roman I.I: make the form's Save row reachable on a short screen
+4eefab63 Roman I.I (second half): the product editor's Save joins the fixed footer
+7c32138a Roman III: one low shelf, one line - the fold that lost dismissals is gone
+970a08c2 Roman III: drop a stale assertion left behind by the rewrite
+d97a94c4 Roman III: use ServiceResult.Error, and read the real CI reason
+98d2b5d7 Roman III: prove the key follows the medicine, not the count
+3f8170f1 Docs: D-153 - Roman I.I and Roman III delivered, CI green
+acab3824 Part 1: online-money foundation (migration 050, four permissions, two limits)
+d13f6b34 Part 1 fix: a migration after 050 can never touch a 030 table
+043f7cac Part 1 fix 2: the transfer amount is per half, never a sum over the pair
+be8430ca Docs: Part 1 green - CI 47603751719, 4556/4556, 15/15 steps
+e898a9a5 Part 2 of online money: one road (OnlineLedgerService)
+ddee1517 Part 2 fix: the assertions speak the program's own money words
+a51c723b Docs + warning: Part 2 green (CI 47605917747, 4571/4571, 15/15)
+d620f37d Part 3 (first slice): the transaction id - a warning, never a block
+48dfd943 Part 3: the owner's two-step rule - soft hint in the field, hard block on save
+a3db7340 Docs: Part 3 green - CI 47609354460, 4588/4588, and the owner's three PC tests
+159c3d51 Part 4: the refund's three ways, and one wallet id for ever
+b9c87bad Part 4 fix: declare method and online where the plan uses them
+b32ee333 Part 4: an unpaid refund touches no wallet, and an id is matched by word
+c0fad528 Docs: Part 4 report, D-157 and the handoff line
+7395f057 Part 5: the drawer counts only cash, and an advance is not a mistake
+d7c7a87c Part 5 fix: the money words, and the one case Part 5 really changed
+0e9164ec Part 5 fix 2: paisa words again, and the settled-account test tells the truth
+7ce4b850 Part 5 fix 3: five more places where the old 'settled means refused' lived
+c80f00c0 Part 5 fix 4: the remaining tests that said 'refused' about a now-allowed payment
+43a22762 Part 5 fix 5: a supplier's online payment leaves the wallet too, and the identity tests find a refusal that still marks failed
+f191ce02 Part 5 fix 6: the wallet name belongs above the transaction, the refusal inside it
+49aafd1c Part 5 fix 7: the account this test does not touch keeps its opening balance
+b76d0cab Part 5 fix 8: the opening balance is where a khata starts, so set it too
+18a4b5ee Part 5 fix 9: the supplier's online payment needs the wallet name too, and one count forgot its own row
+3112fa77 Part 5 fix 10: the wallet name on the three online collections the sweep had marked, caught by an anchored scan instead of a guess
+228e7444 Part 5 fix 11: the supplier's online payment needs money IN the wallet first
+2fd6e8d9 Part 5 fix 12: two tests caught telling the truth about the old rule
+072b2582 Part 5 fix 13: the posting fixture's Post() names the wallet, and its wallet holds money before it pays any out
+8c548728 Part 5 fix 14: a ledger row is not undone by writing its two columns
+d52ecc90 Part 5 fix 15: ONE receipt means one row - the online collection wrote it twice
+bf551e91 Part 5 closed: the Urdu report, decision D-158 and the handoff line
+508f0557 Part 6a: a wallet-to-wallet transfer as ONE fact, not two calls
+633ed1a3 Part 6a fix 1: the input class cannot be called Move when the method is Move
+05f154a5 Part 6a fix 2: two of my own assertions were wrong, and one was pure arithmetic
+2e319f7e Part 6a fix 3: "Rs 1,000" is how the program prints a thousand, and one dead variable
+51c4c7af Part 6a closed: the Urdu report, decision D-159 and the handoff line
+e6d5072c The supplier form: the buttons are in a fixed footer, so a short window cannot hide them
+d8440747 Supplier form: the report and decision D-160
+53ca8fe4 Part 6b: the shift counts the wallets too, and a difference is settled by one of the owner's two doors
+1371d7f1 Part 6b fix 1: the permission door is TestData.Permissions, not a member of the test database
+8ec2ad20 Part 6b fix 2: an opening line is not a movement - and the wallet test was right to fail
+e85faf35 Part 6b completed: the settle now moves the money, names the wallet, and reads the book instead of the caller
+7bcaf757 Part 6b fix: the wallet row type must be public, and "does this wallet exist" must be the same question the page asks
+2c031d0e Part 6b fix: two of my own expectations were the bug, and the book was right
+b07a4f9c Part 6b fix: a refusal must leave nothing, so the wallet is written before the settlement row - a real bug CI caught by refusing to be fooled twice
+75add606 Docs for Part 6b: the shopkeeper's report, D-161, and the handoff line
+a54939af Dashboard: the two wide lines become buttons, the drawer shows its money, and the supplier total is one click from paying
+b7606b20 Stock: a box view chosen in Settings, and one double-click for the whole medicine
+7b390ae7 Fix: the owner's detail test asked for a cost the owner is not allowed to see
+85fa6770 Fix: a real bug in BatchesForView - the cost flag was only ever cleared, never set
+d0e1d3eb Fix: packs versus tablets - 120 tablets at 18 is Rs 2,160, not 21,600
+d29caf71 Docs for the ten buttons and the stock boxes: the owner's report, D-162, handoff
+55c0abda design: nine premium dashboard directions (pictures only, Urdu captions)
+0d49afe6 Dashboard: persist independent clean, segmented and minimum layouts beside POS settings
+ff2d22e7 Complete shared drawer, activity and history surfaces; isolate layout regression test
+8519756e Finish prior handoff: wallet counts and reviewed transfers; retain successive alert decisions
+d0cf295c Pin dashboard header and icon rail; render all three selected layouts in Windows smoke
+b386823c Roman VIII: review cash before posting and show purchase payments without a second charge
+3d5cb7f8 Roman V: split live alert bells and open a dated shelf diary
+b605e6b8 Roman VII: snooze expiry reminders per batch without hiding the shelf diary
+01e055ec Roman IV: focus the original drawer audit event from its alert
+282a6825 Roman VI: reflow audit evidence and scroll the entire black box on compact screens
+a4deb2fe Roman IX: zoom full-screen POS cards and show only authorized shelf margins
+2ea0613f Bind receiving and stock-take posting to durable requests in the stock transaction
+2d779065 Classify an already applied sheet as a confirmed no-write retry
+0e0fc934 Enforce separate credit-limit and audit download grants at action time
+aee682bf Trace online-money decisions through Desktop and keep reconcile limits owner-only
+a3026fd1 Disambiguate audit filter labels from permission keys in WPF
+d7f56cb9 Record Windows evidence for the online-money comparison
+44657a1d Debit the selected wallet once inside the purchase posting transaction
+36216263 Exercise a late purchase payment failure after the wallet debit
+67ca03d7 Record purchase wallet acceptance checks and Windows evidence
+b72c821d Choose a wallet on customer collections and supplier account payments
+88dea3d6 Exercise the account wallet controls in WPF layout smoke
+956eb927 Record account wallet validation and owner checks
+3642b44f Tighten account wallet smoke evidence wording
+2949623b Fix dashboard layout save and period metric alignment
+dc1bd8cc Record dashboard fix validation and owner PC checks
+d3d77b93 v0.175.0 Dogwood: owner khata safeguards and release identity
+5a675bc6 docs: regenerate rules matrix for Dogwood release identity
+6292e171 fix: declare BuildInfo XAML namespace on sign-in
+81fa240b docs: record Dogwood Windows CI validation
+8126af22 fix alerts bell counts refresh on session tick
+89b71e9a docs: record alert bell fix push status
+4d0c2615 docs: finalize alert bell worklog status
+c934cdd4 feat: integrate Area11 feature updates
+4879c5be Merge remote-tracking branch 'origin/arena/5ed934d6-area11a' into arena/5ed934d6-area11a
+cefe6c57 docs: refresh branch handoff and validation status
+42e3c406 fix split expiry alert identities and snooze test
+973fb5d9 Add scoped arrow navigation to active forms
+bc660ec9 Fix arrow navigation parent variable scope
+62b19972 Add arrow smoke diagnostics
+5bf68cd6 Harden picker native-arrow smoke coverage
+80cbdfb3 Host expanded picker smoke in a WPF window
+c7202283 Preserve full WPF smoke failure diagnostics
+4f66a070 Include WPF DatePicker in arrow navigation
+61696853 Clean smoke tracing and validate WPF test changes
+18680489 Bump release identity to v0.175.1 Sodalite
+0f883630 Record v0.175.1 Windows validation
+3cda4fcc Add five-section People hub and Lagoon v0.175.2
+862895f1 Record v0.175.2 Windows validation
+a74847d8 Move partner tabs onto one header row
+fce17b38 ok
+ff2f04c4 Jasmine POS v0.8: fix Windows integration and release identity
+0a021460 Merge remote-tracking branch 'origin/arena/5ed934d6-area11a' into arena/5ed934d6-area11a Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
+31bc2731 Remove duplicate drawer helper after branch merge
+d9a11525 Fix v0.8 build and explicit return Khata confirmation
+fba255f9 Open shifts in cash movement print tests
+0f309876 Exclude unshifted cash out from drawer counts
+a3c735e6 Align cash and return tests with current guards
+3693e981 Preserve explicit split-payment cash remainder
+d20a83d3 Open synthetic drawer for cash purchase fixtures
+097732cd Open drawer for routine cash purchase test fixtures
+b8c3295c Open drawer for supplier payment identity fixtures
+3bb86949 Confirm khata offset in return fault fixture
+95aee527 Align app label test with current catalog
+456b7915 Open drawer for no-bill return unit tests
+edb63702 Open drawer for provisional book check fixture
+14a4cc7b feat: prepare Version 10 White Rose release candidate
+95aaa73c docs: record Version 10 push and pending Windows validation
+a2d4ba38 Implement Counter search markers and Version 11 identity
+a58ec3db Record Version 11 Windows validation results
+7fe0536f Implement Area11 workflows and Group 3 audit
+5b46752b Add design mockups for dashboards and POS search
+b9d2ba71 Merge remote history with Area11 feature updates
+e5fb318c Fix duplicate supplier credit row type
+35837e51 Remove duplicate POS online tags property
+9f4586fd Avoid testhost output locks in app launcher
+b6040c10 Improve POS payment and selection cues
+cfe4108c Fix reported Windows test fixture failures
+f8245f25 Complete Area11 updates and staged POS checkout
+43f853e9 Merge remote changes and preserve staged POS checkout
+0e9dd8c9 feat: implement Points A-D (No-bill 10-sale avg cap, hide zero extra discount, dashboard money flow rail, custom accent color, 4827 tests)
+209f095c Fix duplicate provisional test declaration
+0d7c1418 docs: add money-flow mockups for review
+73c31cf1 Update .gitignore
+868391a9 merge: integrate 5ed934d6 (265 commits) into main Co-authored-by: arena-ai-coding-agent[bot] <298482267+arena-ai-coding-agent[bot]@users.noreply.github.com>
+318c7441 docs: handover for doctor hold-cart and no-bill return, audit report
+b97fc5b8 fix: preserve doctor on held carts
+e170bf28 fix: reconcile no-bill return callers and fixtures
+fc048413 fix: reconcile provisional fixture rates and compatibility coverage
+ae38b2a4 docs: record repair and validation status
+58f4fca0 fix: target derived refunds in no-bill fault fixtures
+d70e995f docs: update repair validation evidence
+23b23df0 ci: add temporary targeted validation inputs
+9b8f9c24 ci: pass targeted validation inputs explicitly
+7df32644 ci: record actual targeted test checkout
+f99ab101 fix: keep medicine names visible on PR slips
+dd47b184 ci: restore original Windows validation workflow
+adb534ab fix: accept active branch and label launcher bluesky v12
+d8a532b3 fix: match Doctor payout balance parameter
+c4757562 Merge pull request #6 from Dr-Adil-Abdullah/arena/b6be4952-area11a
+7c0719b9 Implement v13 Black Window identity
+de2b0760 Merge pull request #7 from Dr-Adil-Abdullah/arena/b6be4952-area11a
+28552606 feat: V14 Open Window identity and launcher approval
+f3478229 fix: complete V14 identity and installer review
+1eebfaca docs: record V14 Windows validation failure
+17be5179 Change Open Window theme to accessible pink
+795f2e7b Preserve legacy shipped accent compatibility
+bdd06307 Implement Purchase B per-piece rates
+74451e76 Record Purchase B CI result
+267fc564 Clarify Purchase B validation status
+edfab186 Implement purchase bill discounts and supplier advances
+6811b0d6 feat: V15 Chai Naan release identity
+d672d867 docs: V15 Chai Naan CI result
+0e0efcde fix: correct staged cash and split payment tests
+0c9820e1 fix: align remaining synthetic CI fixtures
+3df910e0 fix: align credit loyalty fixture with received money
+4ddf31d4 fix: align synthetic customer ledger fixtures
+41070868 fix: use credit-enabled customers in document fixtures
+af3184c5 fix: open synthetic drawers for cash fixtures
+b8785c9d fix: complete synthetic collection fixtures
+ad1be2da fix: align split loyalty fixtures with received cash
+b9008786 fix: exclude fixture stock from rejected purchase assertion
+e0466f50 fix: remove redundant owner permission grant
+eff2d4df fix: match sale identity fixture to current payload
+d04aa5c3 fix: remove duplicate owner permission fixture grant
+62216fbd fix: align customer edit fixtures with credit factory
+238a6166 fix: open drawer for cash document fixtures
+d16cd0d2 fix: open drawer for cash wallet fixture
+b6cd25f6 test: open drawer for supplier cash fixtures
+04cbcdc9 test: open drawer for supplier access cash fixtures
+1a16fcde test: align dispute and wallet refund fixtures
+b4523ce8 test: confirm khata offsets in ledger fixtures
+15b0a101 ci: publish complete synthetic test failures
+9064916a ci: report all failed synthetic test names
+dea1b905 ci: publish synthetic TRX failure evidence
+cadb7bd0 test: confirm remaining khata return fixtures
+8ce797bf feat: add C1 payment plan validation
+9059d91c docs: record C1 Windows validation
+0134f470 feat: integrate explicit payment plans in POS and purchases
+4dfb6e13 fix: align payment fixtures and strict purchase routes
+723ba9dd test: make counter split fixtures explicit
+71d520bc test: align purchase review and split error fixtures
+75a41a9b ui: move Settings and unify People navigation
+997bf063 docs: record owner C workflow corrections
+c1ae1fe0 docs: centralize owner payment rules
+3a21f161 docs: finalize owner payment decisions
+47521dda feat: add C3 return split planner stage
+e96ee6ed docs: record C3 stage 1 Windows validation
+2c221fda feat: integrate C3 return split stage (v17)
+7b212d30 docs: record C3 stage 2 validation
+629a3ea7 feat: add owner-ticked return split permission (v18)
+618c25ed docs: record C3 stage 3 Windows validation
+5d5ce52d docs: clarify return-split scope
+36ec1498 fix: enforce supplier zero credit and opt-in split rules
+a3a701e2 Implement supplier return settlement splits
+5fb92b67 Align supplier Credit permission error contract
+747a369d Implement standalone supplier payment splits
+5be56dbd Fix supplier split payment part conversion
+4e99c466 Allow calculated standalone Credit remainder
+5ca49a9b Cover standalone balance Advance splits
+429f58ed Add Purchase review and mandatory expiry validation
+9b11d716 Merge pull request #8 from Dr-Adil-Abdullah/arena/b6be4952-area11a
+859cf013 Add Purchase supplier and bill details popups
+41dddb9d Add Stock purchase bill history
+76f33832 Avoid WPF access-check member hiding
+18066363 Fix purchase payment fixtures and success doors
+44b52489 Repair purchase save try-catch structure
+fa7fa0a8 Require explicit cash received at POS checkout
+64fd08aa Fix counter cash validation guard
+7bba9789 Fix SystemSounds namespace import
+e957324a Merge pull request #9 from Dr-Adil-Abdullah/arena/b6be4952-area11a
+758cdd2e Remove design and mockup images
+04e5f622 Merge pull request #10 from Dr-Adil-Abdullah/arena/b6be4952-area11a
+379025b3 Harden purchase cash and advance validation
+13d3378a Add complete step-by-step guideline
+61568045 Add physical audit cabinets and run reporting
+ec3936b1 Fix physical audit WPF alignment and null flow
+a5155d98 Keep app label catalog assertion current
+06cd0cad Add physical audit WPF evidence and edge fixes
+b6a2bee1 Make physical audit screenshot smoke diagnosable
+5f64f269 Allow physical audit batch selection binding
+08205544 Part 1: shared location quantities and naming
+0401c88f Debug: focus Part 1 validation
+102be82c Fix Part 1 migration transaction and restore full CI
+2ff8b6a3 Debug: isolate StockTake regression
+25cec372 Debug: surface StockTake failure details
+e92afc97 Preserve historical negative batches in location guard
+645fbd21 Document location permission and isolate audit regressions
+24794f22 Expose batch-picker failure in audit regression
+e54e1455 Surface batch picker service error
+68aa00d0 Include synthetic log in batch picker diagnostic
+8bba55b1 Cast location aggregates to REAL and restore full validation
+6a7871a3 Document Part 1 validation and acceptance boundaries
+67965d1f Implement Part 2 product location integration
+58828ea6 Fix Part 2 projection compile contracts
+5f4d9467 Add temporary Part 2 focused diagnostics
+0ffcdedb Temporarily expose focused Part 2 test output
+782f4d85 Temporarily expose one Part 2 service exception
+ef48cd02 Fix Part 2 location parameter binding
+bd49307a Document Part 2 validation results
+340bd7e5 Clarify owner location naming and safe testing
+6db8d2c9 Record owner guide Windows validation result
+dfcc0af6 Implement physical audit popup layout and isolated test data
+01bcedfa Clarify open audit layout refusal
+0d3195e4 Harden layout selection and isolated test-data validation
+3244222f Diagnose Windows test-data launcher validation
+0f959dfc Add isolated migration and TEST DATA runtime checks
+9c29fa4c Fix isolated smoke file imports
+64e0ca51 Record Part 2 Windows validation evidence
+a933083d Expose full CI compiler warnings
+fa61a003 Add Part 3 bin stock relocation popup
+2a4f6f6f Fix Part 3 bin resolution and consolidate owner guide
+56eb8049 Keep Part 3 WPF smoke non-blocking
+00c25cb0 Complete Part 3 batch search and expired confirmation
+d8a4ab76 Fix Part 3 expiry test date type
+d7ac856a Update Part 3 validation and owner guide
+221c1669 Implement physical audit transfer and adjustment
+209c8611 Fix Part 4 adjustment query syntax
+4b754c41 Add Part 4 Urdu guide and WPF smoke coverage
+47a0b3e2 Correct Part 4 owner-only test fixture
+3e59ce73 Fix Part 4 open-audit stock assertion
+2d3b037a Record Part 4 Windows validation evidence
+3c4f4b6f Draft Part 5 stock location allocation
+8f3ed496 Fix Part 5 compile errors and add allocation tests
+5a88206f Harden Part 5 allocation and migration behavior
+0399525f Preserve cumulative stock guards in location planning
+695baa8e Align location tests with guarded close and unassign workflows
+f38c8d35 Restore legacy lifecycle behavior and expose test failures
+3c93ee07 Include bin choice in sale identity fixture and diagnostics
+9acd1211 Preserve explicit location moves during unassign guard
+577c715a Add saved-product purchase location workflow
+ed59d50a Fix purchase draft picker compilation
+512644c3 Implement lifecycle close and closed-bin recovery
+f5b5b5ea Fix lifecycle compile errors
+3fad5c53 Fix batch lifecycle command type
+bd5b29c0 Harden closed-bin recovery and legacy permissions
+7b92971d Enforce owner-only product lifecycle
+b6cf1cdb Add empty location guidance and clarify Purchase workflow
+e9cd1800 Draft Part 6 owner location workbook
+c183a1da Fix Part 6 location workbook validation and guides
+08f6f590 Polish Part 6 Urdu guide punctuation
+1e3981c3 Harden Part 6 location workbook edge guards
+9f0b8164 Add Part 6 final Urdu status report
+4899ac4c Hide legacy Rack and Room editor controls

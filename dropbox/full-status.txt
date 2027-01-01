@@ -1,0 +1,528 @@
+ M .github/workflows/windows-validation.yml
+ M .gitignore
+ M AGENTS.md
+ M HANDOFF.md
+ M README.md
+ M START-AREA11.bat
+ M TAKEOVER.md
+ M docs/AREA11-MASTER-SPEC.md
+ M docs/CHECKLIST-URDU.html
+ M docs/CHECKLIST-URDU.md
+ M docs/CLOUD-SYNC.md
+ M docs/CURRENT-STATUS-AND-EVIDENCE-URDU.md
+ M docs/INSTALL-URDU.md
+ M docs/INSTALL.md
+ M docs/OWNER-DECISIONS.md
+ M docs/POS-PHASE4-EVIDENCE.md
+ M docs/PROGRESS.md
+ M docs/REMAINING-16-PORTIONS-URDU.md
+ M docs/RULES-MATRIX.md
+ M docs/TEN-DECISIONS-PLAN-AND-CART-REMOVE-URDU.md
+ M docs/USER-GUIDE-URDU.html
+ M docs/USER-GUIDE-URDU.md
+ M docs/VERSIONS.md
+ M docs/evidence/README-URDU.md
+ M docs/guide-prototype/book.html
+ M docs/guide/guide-source.json
+ M dotnet/Area11.Core/Data/MigrationRunner.cs
+ M dotnet/Area11.Core/Models/AlertModels.cs
+ M dotnet/Area11.Core/Models/AuditModels.cs
+ M dotnet/Area11.Core/Models/Catalog.cs
+ M dotnet/Area11.Core/Models/CustomerEditModels.cs
+ M dotnet/Area11.Core/Models/CustomerLedgerModels.cs
+ M dotnet/Area11.Core/Models/ExpenseModels.cs
+ M dotnet/Area11.Core/Models/ExternalDocumentModels.cs
+ M dotnet/Area11.Core/Models/ImportModels.cs
+ M dotnet/Area11.Core/Models/MasterFoundationModels.cs
+ M dotnet/Area11.Core/Models/Product.cs
+ M dotnet/Area11.Core/Models/ProductHistoryModels.cs
+ M dotnet/Area11.Core/Models/ProvisionalModels.cs
+ M dotnet/Area11.Core/Models/PurchaseModels.cs
+ M dotnet/Area11.Core/Models/RepModels.cs
+ M dotnet/Area11.Core/Models/ReturnModels.cs
+ M dotnet/Area11.Core/Models/SaleHistoryModels.cs
+ M dotnet/Area11.Core/Models/SaleModels.cs
+ M dotnet/Area11.Core/Models/ShiftModels.cs
+ M dotnet/Area11.Core/Models/StockModels.cs
+ M dotnet/Area11.Core/Models/SupplierLedgerModels.cs
+ M dotnet/Area11.Core/Models/SyncModels.cs
+ M dotnet/Area11.Core/Services/AlertService.cs
+ M dotnet/Area11.Core/Services/AppLabelService.cs
+ M dotnet/Area11.Core/Services/AuditHistoryService.cs
+ M dotnet/Area11.Core/Services/AuthService.cs
+ M dotnet/Area11.Core/Services/BookCheckService.cs
+ M dotnet/Area11.Core/Services/CustomerLedgerService.cs
+ M dotnet/Area11.Core/Services/CustomerSettlementLedger.cs
+ M dotnet/Area11.Core/Services/DashboardService.cs
+ M dotnet/Area11.Core/Services/DraftService.cs
+ M dotnet/Area11.Core/Services/EditConcurrency.cs
+ M dotnet/Area11.Core/Services/ExpenseService.cs
+ M dotnet/Area11.Core/Services/ExternalDocumentService.cs
+ M dotnet/Area11.Core/Services/FocusGuardService.cs
+ M dotnet/Area11.Core/Services/HoldCartService.cs
+ M dotnet/Area11.Core/Services/ImportService.cs
+ M dotnet/Area11.Core/Services/InstallService.cs
+ M dotnet/Area11.Core/Services/OwnerAccess.cs
+ M dotnet/Area11.Core/Services/PackagingPolicy.cs
+ M dotnet/Area11.Core/Services/PartnerService.cs
+ M dotnet/Area11.Core/Services/PermissionDocumentation.cs
+ M dotnet/Area11.Core/Services/PermissionService.cs
+ M dotnet/Area11.Core/Services/PhotoService.cs
+ M dotnet/Area11.Core/Services/ProductHistoryLiveState.cs
+ M dotnet/Area11.Core/Services/ProductHistoryService.cs
+ M dotnet/Area11.Core/Services/ProductService.cs
+ M dotnet/Area11.Core/Services/ProvisionalReceiptService.cs
+ M dotnet/Area11.Core/Services/ProvisionalReturnService.cs
+ M dotnet/Area11.Core/Services/PurchaseService.cs
+ M dotnet/Area11.Core/Services/ReceiptService.cs
+ M dotnet/Area11.Core/Services/RepService.cs
+ M dotnet/Area11.Core/Services/ReportService.cs
+ M dotnet/Area11.Core/Services/ReturnService.cs
+ M dotnet/Area11.Core/Services/SaleHistoryService.cs
+ M dotnet/Area11.Core/Services/SaleService.cs
+ M dotnet/Area11.Core/Services/SettingsService.cs
+ M dotnet/Area11.Core/Services/ShiftService.cs
+ M dotnet/Area11.Core/Services/StockService.cs
+ M dotnet/Area11.Core/Services/StockTakeService.cs
+ M dotnet/Area11.Core/Services/SupplierLedgerService.cs
+ M dotnet/Area11.Core/Services/SyncService.cs
+ M dotnet/Area11.Core/Services/TimeCorrectionService.cs
+ M dotnet/Area11.Core/Services/WorkbookService.cs
+ M dotnet/Area11.Core/Utils/AppPaths.cs
+ M dotnet/Area11.Core/Utils/BindingWatch.cs
+ M dotnet/Area11.Core/Utils/BuildInfo.cs
+ M dotnet/Area11.Core/Utils/EmptyPage.cs
+ M dotnet/Area11.Core/Utils/LogService.cs
+ M dotnet/Area11.Desktop/App.xaml.cs
+ M dotnet/Area11.Desktop/AppServices.cs
+ M dotnet/Area11.Desktop/Area11.Desktop.csproj
+ M dotnet/Area11.Desktop/CrashReporter.cs
+ M dotnet/Area11.Desktop/ExternalDocumentDoor.cs
+ M dotnet/Area11.Desktop/PrintPreviewDoor.cs
+ M dotnet/Area11.Desktop/Program.cs
+ M dotnet/Area11.Desktop/Resources/Guide/guide.json
+ M dotnet/Area11.Desktop/Resources/Theme.xaml
+ M dotnet/Area11.Desktop/Resources/area11.ico
+ M dotnet/Area11.Desktop/ViewModels/AlertsViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/AuditViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/BackupViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/CatalogWindowViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/CustomersViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/DashboardViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/DoctorsViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/DraftsViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ExpensesViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ImportExportViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/LinePricingViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/PartnersViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/PhotoGalleryViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/PosViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/PrintPreviewViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ProductHistoryViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ProductsViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ProvisionalViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/PurchasesViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/RecoveryViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ReorderViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ReportsViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ReturnsViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/SaleHistoryViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/SaleSuccessViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/SettingsViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ShellViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/ShiftViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/StockTakeViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/SuppliersViewModel.cs
+ M dotnet/Area11.Desktop/ViewModels/UnitWindowViewModel.cs
+ M dotnet/Area11.Desktop/Views/AlertsView.xaml
+ M dotnet/Area11.Desktop/Views/AlertsView.xaml.cs
+ M dotnet/Area11.Desktop/Views/AuditView.xaml
+ M dotnet/Area11.Desktop/Views/AuditView.xaml.cs
+ M dotnet/Area11.Desktop/Views/BackupView.xaml
+ M dotnet/Area11.Desktop/Views/CatalogWindow.xaml
+ M dotnet/Area11.Desktop/Views/CustomersView.xaml
+ M dotnet/Area11.Desktop/Views/CustomersView.xaml.cs
+ M dotnet/Area11.Desktop/Views/DashboardView.xaml
+ M dotnet/Area11.Desktop/Views/DashboardView.xaml.cs
+ M dotnet/Area11.Desktop/Views/DoctorsView.xaml
+ M dotnet/Area11.Desktop/Views/DoctorsView.xaml.cs
+ M dotnet/Area11.Desktop/Views/ExpenseCategoriesWindow.xaml
+ M dotnet/Area11.Desktop/Views/ExpensesView.xaml
+ M dotnet/Area11.Desktop/Views/ExternalPeriodWindow.xaml
+ M dotnet/Area11.Desktop/Views/ExternalPeriodWindow.xaml.cs
+ M dotnet/Area11.Desktop/Views/GuideView.Preferences.cs
+ M dotnet/Area11.Desktop/Views/GuideView.xaml
+ M dotnet/Area11.Desktop/Views/GuideView.xaml.cs
+ M dotnet/Area11.Desktop/Views/HeaderSectionTabs.cs
+ M dotnet/Area11.Desktop/Views/ImportExportView.xaml
+ M dotnet/Area11.Desktop/Views/LinePricingWindow.xaml
+ M dotnet/Area11.Desktop/Views/LoginWindow.xaml
+ M dotnet/Area11.Desktop/Views/LoginWindow.xaml.cs
+ M dotnet/Area11.Desktop/Views/PartnersView.xaml
+ M dotnet/Area11.Desktop/Views/PartnersView.xaml.cs
+ M dotnet/Area11.Desktop/Views/PhotoGalleryWindow.xaml
+ M dotnet/Area11.Desktop/Views/PosView.xaml
+ M dotnet/Area11.Desktop/Views/PosView.xaml.cs
+ M dotnet/Area11.Desktop/Views/PrintPreviewWindow.xaml
+ M dotnet/Area11.Desktop/Views/ProductEditorWindow.xaml
+ M dotnet/Area11.Desktop/Views/ProductsView.xaml
+ M dotnet/Area11.Desktop/Views/ProductsView.xaml.cs
+ M dotnet/Area11.Desktop/Views/ProvisionalView.xaml
+ M dotnet/Area11.Desktop/Views/PurchasesView.xaml
+ M dotnet/Area11.Desktop/Views/RecoveryView.xaml
+ M dotnet/Area11.Desktop/Views/ReturnsView.xaml
+ M dotnet/Area11.Desktop/Views/SaleHistoryView.xaml
+ M dotnet/Area11.Desktop/Views/SaleSuccessWindow.xaml
+ M dotnet/Area11.Desktop/Views/SettingsView.xaml
+ M dotnet/Area11.Desktop/Views/ShellWindow.xaml
+ M dotnet/Area11.Desktop/Views/ShellWindow.xaml.cs
+ M dotnet/Area11.Desktop/Views/ShiftView.xaml
+ M dotnet/Area11.Desktop/Views/StockTakeView.xaml
+ M dotnet/Area11.Desktop/Views/SuppliersView.xaml
+ M dotnet/Area11.Desktop/Views/SuppliersView.xaml.cs
+ M dotnet/Area11.Desktop/Views/UnitWindow.xaml
+ M dotnet/Area11.Desktop/Views/WriteOffView.xaml
+ M dotnet/Area11.Desktop/WhatsAppFlow.cs
+ M dotnet/Area11.Desktop/WindowsExternalDocumentDoor.cs
+ M dotnet/Area11.Tests/AlertKindTests.cs
+ M dotnet/Area11.Tests/AlertTests.cs
+ M dotnet/Area11.Tests/AppLabelTests.cs
+ M dotnet/Area11.Tests/AuditViewerTests.cs
+ M dotnet/Area11.Tests/AutomaticDraftPostingTests.cs
+ M dotnet/Area11.Tests/BookCheckTests.cs
+ M dotnet/Area11.Tests/BulkAndAuditAccessTests.cs
+ M dotnet/Area11.Tests/BulkPrintTests.cs
+ M dotnet/Area11.Tests/CounterPostingIntegrityTests.cs
+ M dotnet/Area11.Tests/CustomFieldTests.cs
+ M dotnet/Area11.Tests/CustomerCreateTests.cs
+ M dotnet/Area11.Tests/CustomerCurrentAccessTests.cs
+ M dotnet/Area11.Tests/CustomerEditTests.cs
+ M dotnet/Area11.Tests/CustomerLedgerTests.cs
+ M dotnet/Area11.Tests/DashboardTests.cs
+ M dotnet/Area11.Tests/DraftTests.cs
+ M dotnet/Area11.Tests/EncryptedBackupTests.cs
+ M dotnet/Area11.Tests/ExpenseTests.cs
+ M dotnet/Area11.Tests/ExpenseVisibilityTests.cs
+ M dotnet/Area11.Tests/ExternalPeriodTests.cs
+ M dotnet/Area11.Tests/ExtraDiscountTests.cs
+ M dotnet/Area11.Tests/ImportTests.cs
+ M dotnet/Area11.Tests/InstallTests.cs
+ M dotnet/Area11.Tests/LedgerOutcomeFaultTests.cs
+ M dotnet/Area11.Tests/LedgerPostingIntegrityTests.cs
+ M dotnet/Area11.Tests/LedgerReadBoundaryTests.cs
+ M dotnet/Area11.Tests/LoyaltyTests.cs
+ M dotnet/Area11.Tests/MigrationTests.cs
+ M dotnet/Area11.Tests/NegativeStockPolicyTests.cs
+ M dotnet/Area11.Tests/PackagingUnitsTests.cs
+ M dotnet/Area11.Tests/PartnerTests.cs
+ M dotnet/Area11.Tests/PhotoCurrentAccessTests.cs
+ M dotnet/Area11.Tests/PhotoFileFaultTests.cs
+ M dotnet/Area11.Tests/PhotoTests.cs
+ M dotnet/Area11.Tests/ProvisionalCurrentAccessTests.cs
+ M dotnet/Area11.Tests/ProvisionalPostingFaultTests.cs
+ M dotnet/Area11.Tests/ProvisionalReconciliationTests.cs
+ M dotnet/Area11.Tests/ProvisionalTests.cs
+ M dotnet/Area11.Tests/PurchasePreparationTests.cs
+ M dotnet/Area11.Tests/PurchaseReadVisibilityTests.cs
+ M dotnet/Area11.Tests/PurchaseTests.cs
+ M dotnet/Area11.Tests/QuietSettingsTests.cs
+ M dotnet/Area11.Tests/RecoveryReportAccessTests.cs
+ M dotnet/Area11.Tests/RecoveryTests.cs
+ M dotnet/Area11.Tests/RepTests.cs
+ M dotnet/Area11.Tests/ReportTests.cs
+ M dotnet/Area11.Tests/ReturnTests.cs
+ M dotnet/Area11.Tests/SaleCompletionTests.cs
+ M dotnet/Area11.Tests/SaleHistoryTests.cs
+ M dotnet/Area11.Tests/SettingsTests.cs
+ M dotnet/Area11.Tests/ShiftCurrentAccessTests.cs
+ M dotnet/Area11.Tests/ShiftDiscrepancyTests.cs
+ M dotnet/Area11.Tests/ShiftHandoverTests.cs
+ M dotnet/Area11.Tests/ShiftSummaryTests.cs
+ M dotnet/Area11.Tests/ShiftTests.cs
+ M dotnet/Area11.Tests/SingleInstanceTests.cs
+ M dotnet/Area11.Tests/SplitPaymentTests.cs
+ M dotnet/Area11.Tests/StockPostingIntegrityTests.cs
+ M dotnet/Area11.Tests/SupplierAccountingAccessTests.cs
+ M dotnet/Area11.Tests/SupplierCutoffTests.cs
+ M dotnet/Area11.Tests/SupplierLedgerTests.cs
+ M dotnet/Area11.Tests/TaxStatementTests.cs
+ M dotnet/Area11.Tests/TestData.cs
+ M dotnet/Area11.Tests/WorkbookTests.cs
+ M dotnet/Directory.Build.props
+ M tools/MAKE-INSTALLER.cmd
+ M tools/MAKE-SETUP.cmd
+ M tools/RUN-TESTS.cmd
+ M tools/SEND-REPORT.cmd
+ M tools/WindowsPrintSmoke/Program.cs
+ M tools/build_rules_matrix.py
+ M tools/check_counter_autoprint_source_negative.py
+ M tools/check_counter_posting_source_negative.py
+ M tools/check_direct_windows_print_source_negative.py
+ M tools/check_pdf_export_source_negative.py
+ M tools/check_product_history_live_source_negative.py
+ M tools/check_repo.py
+ M tools/check_windows_v1201_source_negative.py
+ M tools/install/Area11.iss
+ M tools/install/install.ps1
+ M tools/install/uninstall.ps1
+ M tools/make_checklist.py
+ M tools/make_icon.py
+?? AREA11a-external-backup-pre-A-2e1146bc.tar.gz
+?? STAGE-FILE-LISTS-PRE-A-2e1146bc.md
+?? designs/layouts-9/00-ALL-NINE.png
+?? designs/layouts-9/README-URDU.md
+?? designs/layouts-9/build.py
+?? designs/layouts-9/fonts/NotoNaskhArabic.ttf
+?? designs/layouts-9/kit.py
+?? designs/layouts-9/mockup-01-clean-grid.png
+?? designs/layouts-9/mockup-02-dark-head.png
+?? designs/layouts-9/mockup-03-segmented.png
+?? designs/layouts-9/mockup-04-ledger.png
+?? designs/layouts-9/mockup-05-hero-pair.png
+?? designs/layouts-9/mockup-06-inset-strip.png
+?? designs/layouts-9/mockup-07-tile-mosaic.png
+?? designs/layouts-9/mockup-08-steel-band.png
+?? designs/layouts-9/mockup-09-minimum.png
+?? designs/pos-search-layouts/DESIGN-REVIEW-URDU.md
+?? designs/pos-search-layouts/make_mockups.py
+?? designs/pos-search-layouts/option1-realistic-state1-blank.png
+?? designs/pos-search-layouts/option1-realistic-state2-search.png
+?? designs/pos-search-layouts/option1-realistic-state3-cart.png
+?? designs/pos-search-layouts/option1-state1-blank.png
+?? designs/pos-search-layouts/option1-state2-search.png
+?? designs/pos-search-layouts/option1-state3-cart.png
+?? designs/pos-search-layouts/option2-realistic-state1-blank.png
+?? designs/pos-search-layouts/option2-realistic-state2-search.png
+?? designs/pos-search-layouts/option2-realistic-state3-cart.png
+?? designs/pos-search-layouts/option2-state1-blank.png
+?? designs/pos-search-layouts/option2-state2-search.png
+?? designs/pos-search-layouts/option2-state3-cart.png
+?? designs/pos-search-layouts/option3-realistic-state1-blank.png
+?? designs/pos-search-layouts/option3-realistic-state2-search.png
+?? designs/pos-search-layouts/option3-realistic-state3-cart.png
+?? designs/pos-search-layouts/option3-state1-blank.png
+?? designs/pos-search-layouts/option3-state2-search.png
+?? designs/pos-search-layouts/option3-state3-cart.png
+?? docs/ALERTS-PERMISSION-PC-CHECKS-URDU.md
+?? docs/ALERTS-WORKLOG-URDU.md
+?? docs/AREA11-COMPLETE-TESTING-GUIDE.html
+?? docs/AREA11A-READ-ONLY-AUDIT.md
+?? docs/C1-PAYMENT-PLAN-VALIDATION-URDU.md
+?? docs/C3-PAYMENT-PLAN-FOUNDATION-URDU.md
+?? docs/CART-ITEM-PRICING-COLUMNS-URDU.md
+?? docs/CART-QUANTITY-EDIT-URDU.md
+?? docs/DASHBOARD-LAYOUT-PERIODS-URDU.md
+?? docs/DASHBOARD-LAYOUTS-AND-WALLETS-URDU.md
+?? docs/DRAWER-LEFT-OPEN-WARNING-PROPOSAL-URDU.md
+?? docs/GUIDE-READING-NAV-URDU.md
+?? docs/HANDOVER-2026-12-18.md
+?? docs/HANDOVER-2026-12-22.md
+?? docs/ONLINE-MONEY-23-REVIEW-URDU.md
+?? docs/PART-10-ACCEPTANCE-URDU.md
+?? docs/PART-7-ACCEPTANCE-URDU.md
+?? docs/PART-7-COUNTER-PROFILE-URDU.md
+?? docs/PART-9-OPEN-LIMITS-URDU.md
+?? docs/PART-9-PAGE-PREVIEW-URDU.md
+?? docs/PART-9-SECOND-HALF-URDU.md
+?? docs/PART-A-ORIGINAL-PRICE-URDU.md
+?? docs/PART-A-SHELF-PRICE-SAVE-URDU.md
+?? docs/PART-B-COMPANY-SHEET-URDU.md
+?? docs/PART-B-SUPPLIER-CUSTOMER-BUTTONS-URDU.md
+?? docs/PART-B3-MULTI-REPS-URDU.md
+?? docs/PART-C-ONE-NEW-BUTTON-URDU.md
+?? docs/PART-D-CUSTOMER-PLACE-URDU.md
+?? docs/PART-E-SUPPLIER-EDIT-URDU.md
+?? docs/PART-F-SUPPLIER-CITY-URDU.md
+?? docs/PART-G-MULTI-PHOTO-AND-EDIT-URDU.md
+?? docs/PART-H-STATEMENT-DATES-URDU.md
+?? docs/PART-P3-BILL-IDENTITY-URDU.md
+?? docs/PHASE-01-ONLINE-FOUNDATION-URDU.md
+?? docs/PHASE-02-ONLINE-ONE-ROAD-URDU.md
+?? docs/PHASE-03-PC-THREE-TESTS-URDU.md
+?? docs/PHASE-04-REFUND-AND-ONE-ID-URDU.md
+?? docs/PHASE-05-ADVANCE-AND-EXPENSE-URDU.md
+?? docs/PHASE-06A-ONLINE-TRANSFER-URDU.md
+?? docs/PHASE-06A-SUPPLIER-BUTTON-URDU.md
+?? docs/PHASE-06B-WALLET-RECONCILE-URDU.md
+?? docs/PHASE-07-DASHBOARD-AND-STOCK-BOXES-URDU.md
+?? docs/POINT-2-CORRECTIONS-URDU.md
+?? docs/PORTION-3-DURABLE-IDENTITY-URDU.md
+?? docs/PORTION-4-CASH-ROUTES-URDU.md
+?? docs/POS-SEARCH-LAYOUTS-URDU.md
+?? docs/PROMPT-ROMAN-CHAIN-URDU.md
+?? docs/PURCHASE-C-COMPLETION-ROADMAP-URDU.md
+?? docs/ROMAN-2-PLAN-ANALYSIS-URDU.md
+?? docs/ROMAN-BATCH-PC-CHECKS-URDU.md
+?? docs/ROMAN-FULL-PLANNING-URDU.md
+?? docs/ROMAN-POINT-1-2-ANALYSIS-URDU.md
+?? docs/ROMAN-POINT-1-HANDOVER-ACCEPTANCE-URDU.md
+?? docs/SHIFT-LEAVE-WARNING-REPORT-URDU.md
+?? docs/SHIFT-LEAVE-WARNING-SPEC-URDU.md
+?? docs/THEME-APPEARANCE-URDU.md
+?? docs/VERSION-10-PACKAGE.md
+?? docs/VERSION-11-POS-SEARCH-URDU.md
+?? docs/VERSION-9-PACKAGE.md
+?? docs/evidence/portion-3-windows-annotations.json
+?? docs/evidence/portion-3-windows-run.json
+?? dotnet/Area11.Core/Data/Migrations/040_operation_identity.sql
+?? dotnet/Area11.Core/Data/Migrations/041_unit_quantity_step.sql
+?? dotnet/Area11.Core/Data/Migrations/042_pos_search_layout.sql
+?? dotnet/Area11.Core/Data/Migrations/043_company_reps.sql
+?? dotnet/Area11.Core/Data/Migrations/044_places_and_customer_place.sql
+?? dotnet/Area11.Core/Data/Migrations/045_supplier_place_limit.sql
+?? dotnet/Area11.Core/Data/Migrations/046_starter_cities.sql
+?? dotnet/Area11.Core/Data/Migrations/047_company_doctors.sql
+?? dotnet/Area11.Core/Data/Migrations/048_shift_handover_acceptance.sql
+?? dotnet/Area11.Core/Data/Migrations/049_shift_leave_records.sql
+?? dotnet/Area11.Core/Data/Migrations/050_online_money_foundation.sql
+?? dotnet/Area11.Core/Data/Migrations/051_shift_difference_settlements.sql
+?? dotnet/Area11.Core/Data/Migrations/052_part4_refund_note.sql
+?? dotnet/Area11.Core/Data/Migrations/053_part4_refund_note.sql
+?? dotnet/Area11.Core/Data/Migrations/054_online_refund_legacy.sql
+?? dotnet/Area11.Core/Data/Migrations/055_shift_settlement_tag.sql
+?? dotnet/Area11.Core/Data/Migrations/056_alert_occurrences.sql
+?? dotnet/Area11.Core/Data/Migrations/057_expiry_batch_snooze.sql
+?? dotnet/Area11.Core/Data/Migrations/058_alert_legacy_identity_markers.sql
+?? dotnet/Area11.Core/Data/Migrations/059_partner_contacts_and_place_external_id.sql
+?? dotnet/Area11.Core/Data/Migrations/060_safe_cash_ledger.sql
+?? dotnet/Area11.Core/Data/Migrations/061_linked_financial_corrections.sql
+?? dotnet/Area11.Core/Data/Migrations/062_sale_void_disputes.sql
+?? dotnet/Area11.Core/Data/Migrations/063_unshifted_cash_out_exclusion.sql
+?? dotnet/Area11.Core/Data/Migrations/064_sale_loyalty_tracking.sql
+?? dotnet/Area11.Core/Data/Migrations/065_doctor_points_and_bonuses.sql
+?? dotnet/Area11.Core/Data/Migrations/066_provisional_return_rates.sql
+?? dotnet/Area11.Core/Data/Migrations/067_held_cart_doctor_attribution.sql
+?? dotnet/Area11.Core/Data/Migrations/068_purchase_rate_status.sql
+?? dotnet/Area11.Core/Data/Migrations/069_purchase_bill_details.sql
+?? dotnet/Area11.Core/Models/AccountPaymentPlanModels.cs
+?? dotnet/Area11.Core/Models/AlertIdentityKeys.cs
+?? dotnet/Area11.Core/Models/AlertLocalState.cs
+?? dotnet/Area11.Core/Models/CompanyDoctorModels.cs
+?? dotnet/Area11.Core/Models/DoctorPointsModels.cs
+?? dotnet/Area11.Core/Models/MoneyFlowModels.cs
+?? dotnet/Area11.Core/Models/MultiPhotoSaveModels.cs
+?? dotnet/Area11.Core/Models/OperationIdentityModels.cs
+?? dotnet/Area11.Core/Models/PaymentPlanModels.cs
+?? dotnet/Area11.Core/Models/PlaceModels.cs
+?? dotnet/Area11.Core/Models/ReturnPaymentPlanModels.cs
+?? dotnet/Area11.Core/Models/SafeCashModels.cs
+?? dotnet/Area11.Core/Models/SaleExceptionModels.cs
+?? dotnet/Area11.Core/Models/ShiftHandoverAcceptance.cs
+?? dotnet/Area11.Core/Models/ShiftLeaveRecord.cs
+?? dotnet/Area11.Core/Models/SupplierEditModels.cs
+?? dotnet/Area11.Core/Services/AccountPaymentPlanValidator.cs
+?? dotnet/Area11.Core/Services/AdvancePolicy.cs
+?? dotnet/Area11.Core/Services/AlertLocalStateStore.cs
+?? dotnet/Area11.Core/Services/CashShiftGuard.cs
+?? dotnet/Area11.Core/Services/DashboardLayouts.cs
+?? dotnet/Area11.Core/Services/DoctorPointsService.cs
+?? dotnet/Area11.Core/Services/MoneyFlowService.cs
+?? dotnet/Area11.Core/Services/OnlineLedgerService.cs
+?? dotnet/Area11.Core/Services/OnlineReference.cs
+?? dotnet/Area11.Core/Services/OnlineTransferService.cs
+?? dotnet/Area11.Core/Services/OperationIdentityService.cs
+?? dotnet/Area11.Core/Services/PaymentPlanValidationReport.cs
+?? dotnet/Area11.Core/Services/PaymentPlanValidator.cs
+?? dotnet/Area11.Core/Services/PlaceService.cs
+?? dotnet/Area11.Core/Services/ReturnPaymentPlanValidator.cs
+?? dotnet/Area11.Core/Services/SafeCashService.cs
+?? dotnet/Area11.Core/Services/SaleExceptionService.cs
+?? dotnet/Area11.Core/Services/ShiftLeaveService.cs
+?? dotnet/Area11.Core/Services/TenderPolicy.cs
+?? dotnet/Area11.Core/Utils/AppTheme.cs
+?? dotnet/Area11.Core/Utils/GuideReadingOrder.cs
+?? dotnet/Area11.Core/Utils/LineMoneyDisplay.cs
+?? dotnet/Area11.Core/Utils/QuantityStep.cs
+?? dotnet/Area11.Desktop/AppThemePainter.cs
+?? dotnet/Area11.Desktop/Converters/CardMarginConverter.cs
+?? dotnet/Area11.Desktop/Converters/StockLowConverter.cs
+?? dotnet/Area11.Desktop/Converters/ThemeSwatchConverter.cs
+?? dotnet/Area11.Desktop/PagePreviewDoor.cs
+?? dotnet/Area11.Desktop/ProductDetailDoor.cs
+?? dotnet/Area11.Desktop/ViewModels/AccountPaymentChoice.cs
+?? dotnet/Area11.Desktop/ViewModels/MoneyFlowViewModel.cs
+?? dotnet/Area11.Desktop/ViewModels/PendingOnlineRefundRow.cs
+?? dotnet/Area11.Desktop/ViewModels/ProductDetailViewModel.cs
+?? dotnet/Area11.Desktop/ViewModels/PurchaseCashConfirmation.cs
+?? dotnet/Area11.Desktop/ViewModels/SafeCashViewModel.cs
+?? dotnet/Area11.Desktop/ViewModels/WalletsViewModel.cs
+?? dotnet/Area11.Desktop/Views/AccountPaymentView.xaml
+?? dotnet/Area11.Desktop/Views/AccountPaymentView.xaml.cs
+?? dotnet/Area11.Desktop/Views/ArrowFieldNavigation.cs
+?? dotnet/Area11.Desktop/Views/CustomerLifetimeProfitView.xaml
+?? dotnet/Area11.Desktop/Views/CustomerLifetimeProfitView.xaml.cs
+?? dotnet/Area11.Desktop/Views/DrawerLeaveWindow.xaml
+?? dotnet/Area11.Desktop/Views/DrawerLeaveWindow.xaml.cs
+?? dotnet/Area11.Desktop/Views/HandoverAcceptWindow.xaml
+?? dotnet/Area11.Desktop/Views/HandoverAcceptWindow.xaml.cs
+?? dotnet/Area11.Desktop/Views/MoneyFlowView.xaml
+?? dotnet/Area11.Desktop/Views/MoneyFlowView.xaml.cs
+?? dotnet/Area11.Desktop/Views/PagePreviewWindow.xaml
+?? dotnet/Area11.Desktop/Views/PagePreviewWindow.xaml.cs
+?? dotnet/Area11.Desktop/Views/PersonCardView.xaml
+?? dotnet/Area11.Desktop/Views/PersonCardView.xaml.cs
+?? dotnet/Area11.Desktop/Views/ProductDetailWindow.xaml
+?? dotnet/Area11.Desktop/Views/ProductDetailWindow.xaml.cs
+?? dotnet/Area11.Desktop/Views/SafeCashView.xaml
+?? dotnet/Area11.Desktop/Views/SafeCashView.xaml.cs
+?? dotnet/Area11.Desktop/Views/WalletsWindow.xaml
+?? dotnet/Area11.Desktop/Views/WalletsWindow.xaml.cs
+?? dotnet/Area11.Tests/AccountPaymentPlanValidatorTests.cs
+?? dotnet/Area11.Tests/AccountWalletPostingTests.cs
+?? dotnet/Area11.Tests/AlertIdentityLocalStateTests.cs
+?? dotnet/Area11.Tests/AppThemeTests.cs
+?? dotnet/Area11.Tests/CompanySheetPointBTests.cs
+?? dotnet/Area11.Tests/CounterGridMarginTests.cs
+?? dotnet/Area11.Tests/CounterSearchMarkerTests.cs
+?? dotnet/Area11.Tests/CustomerPlacePointDTests.cs
+?? dotnet/Area11.Tests/DashboardLayoutTests.cs
+?? dotnet/Area11.Tests/DoctorPointsTests.cs
+?? dotnet/Area11.Tests/ExpirySnoozeTests.cs
+?? dotnet/Area11.Tests/FullscreenSaveOutcomeTests.cs
+?? dotnet/Area11.Tests/GuideReadingOrderTests.cs
+?? dotnet/Area11.Tests/HoldCartDoctorTests.cs
+?? dotnet/Area11.Tests/MoneyFlowTests.cs
+?? dotnet/Area11.Tests/MultiPhotoAndEditPointGTests.cs
+?? dotnet/Area11.Tests/OneNewButtonTests.cs
+?? dotnet/Area11.Tests/OnlineLedgerTests.cs
+?? dotnet/Area11.Tests/OnlineMoneyFoundationTests.cs
+?? dotnet/Area11.Tests/OnlineReferenceTests.cs
+?? dotnet/Area11.Tests/OnlineRefundTests.cs
+?? dotnet/Area11.Tests/OnlineTransferTests.cs
+?? dotnet/Area11.Tests/OperationIdentityCashRoutesTests.cs
+?? dotnet/Area11.Tests/OperationIdentityTests.cs
+?? dotnet/Area11.Tests/OwnerCustomerKhataTests.cs
+?? dotnet/Area11.Tests/Part5AdvanceAndExpenseTests.cs
+?? dotnet/Area11.Tests/PaymentIntegrationTests.cs
+?? dotnet/Area11.Tests/PaymentPlanValidatorTests.cs
+?? dotnet/Area11.Tests/PhotoIntegrityTests.cs
+?? dotnet/Area11.Tests/PosOriginalPriceTests.cs
+?? dotnet/Area11.Tests/PurchaseAndCountIdentityTests.cs
+?? dotnet/Area11.Tests/PurchaseBillDetailsTests.cs
+?? dotnet/Area11.Tests/PurchaseCashReviewTests.cs
+?? dotnet/Area11.Tests/PurchaseCreditLimitTests.cs
+?? dotnet/Area11.Tests/PurchaseWalletTests.cs
+?? dotnet/Area11.Tests/QuantityStepTests.cs
+?? dotnet/Area11.Tests/ReturnPaymentPlanValidatorTests.cs
+?? dotnet/Area11.Tests/RomanVAlertTests.cs
+?? dotnet/Area11.Tests/SafeCashTests.cs
+?? dotnet/Area11.Tests/SaleExceptionTests.cs
+?? dotnet/Area11.Tests/SaleIdentityTests.cs
+?? dotnet/Area11.Tests/ShelfPriceSaveTests.cs
+?? dotnet/Area11.Tests/ShiftAuditFocusTests.cs
+?? dotnet/Area11.Tests/ShiftLeaveTests.cs
+?? dotnet/Area11.Tests/ShiftOnlineReconcileTests.cs
+?? dotnet/Area11.Tests/StockBoxViewTests.cs
+?? dotnet/Area11.Tests/StockMismatchAlertTests.cs
+?? dotnet/Area11.Tests/SupplierCityPointFTests.cs
+?? dotnet/Area11.Tests/SupplierEditPointETests.cs
+?? mockups/historical-money-flow-split-step.png
+?? mockups/money-flow-option-1-pos-control-desk.png
+?? mockups/money-flow-option-2-bank-statement.png
+?? mockups/money-flow-option-3-audit-trail.png
+?? mockups/money-flow-preview.html
+?? tools/WindowsPrintSmoke/AccountWalletSmoke.cs
+?? tools/WindowsPrintSmoke/ArrowFieldNavigationSmoke.cs
+?? tools/WindowsPrintSmoke/AuditLayoutSmoke.cs
+?? tools/WindowsPrintSmoke/DashboardLayoutSmoke.cs
+?? tools/WindowsPrintSmoke/PosGridSmoke.cs

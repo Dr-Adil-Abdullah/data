@@ -1,0 +1,19 @@
+AREA11a Git/history audit (read-only)
+Generated: 2026-12-18 UTC
+
+HEAD: 2e1146bc08ee36ca56d60ab1b4114cc7e2934b16
+Local stash entries: 0
+Remote refs observed:
+880e8b5a94a370f62b3b80da8d67f6695b2a9557	refs/heads/arena/b6be4952-area11a
+bfd55dabd810cee1d077cfd4282b5f59012b3979	refs/heads/main
+
+Current status counts at packaging: {'modified': 290, 'deleted': 7, 'untracked': 302}
+Status snapshot entries: 599 (modified/new/deleted; includes the entries listed in SOURCE-MANIFEST.json).
+
+No commit, push, merge, reset, clean, checkout, stash, or deletion was performed by this ZIP task.
+No local commit absent from GitHub was identified in the available local refs/object audit. The
+local repository is shallow/grafted, so this is not a proof about every historical commit.
+The base commit is present on GitHub; the remote arena branch has a different tip. No remote
+branch was merged or pushed. No stash exists, so no stash bundle/patch was generated.
+No new Git bundle is included because there is no identified unique local commit or stash to bundle.
+The current uncommitted files are represented by the payload and SOURCE-MANIFEST.json instead.

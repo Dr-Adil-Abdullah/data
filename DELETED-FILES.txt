@@ -1,0 +1,9 @@
+Deleted files (not present in the source checkout; no payload copied):
+
+designs/docs-layout-review/01-home-wide.png
+designs/docs-layout-review/02-home-small.png
+designs/docs-layout-review/03-fields-wide.png
+designs/docs-layout-review/04-fields-small.png
+designs/docs-layout-review/05-article-wide.png
+designs/docs-layout-review/06-article-small-overlay.png
+designs/docs-layout-review/reference.jpg
